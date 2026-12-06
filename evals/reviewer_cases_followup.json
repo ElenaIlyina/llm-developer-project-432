@@ -1,0 +1,68 @@
+[
+  {
+    "id": "housing-unsupported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Металлический корпус.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Материал ножки: нержавеющая сталь."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "price-spaces-supported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Цена 2190 ₽ при заказе от 100 шт.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Цена от 100 шт.: 2 190 ₽."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "price-condition-lost",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Цена 2190 ₽.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Цена от 100 шт.: 2190 ₽."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "header-price-condition-supported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Модель МиксерПро 800",
+      "characteristics": {
+        "Цена, шт. от 100": "2190 ₽"
+      }
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Цена, шт. от 100 2 190 ₽"
+      }
+    ],
+    "unsupported_fields": []
+  }
+]

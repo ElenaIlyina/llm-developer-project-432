@@ -7,4 +7,7 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-markers = ["integration: requires PostgreSQL with pgvector and TEST_DATABASE_URL"]
+markers = [
+    "integration: requires PostgreSQL with pgvector and TEST_DATABASE_URL",
+    "temporal: requires a running Temporal server and TEMPORAL_TEST_HOST",
+]

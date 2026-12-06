@@ -1,0 +1,235 @@
+[
+  {
+    "id": "model-decimal-supported",
+    "card": {
+      "title": "КеттлПро 1.7",
+      "description": "Модель 1.7.",
+      "characteristics": {
+        "Модель": "1.7"
+      }
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Бренд КеттлПро; Модель 1.7."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "leg-supported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Металлическая ножка.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Материал ножки: нержавеющая сталь."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "housing-unsupported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Металлический корпус.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Материал ножки: нержавеющая сталь."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "power-supported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Мощность 800 Вт.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Мощность 800 Вт."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "power-conflict",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Мощность 1800 Вт.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Мощность 800 Вт."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "price-spaces-supported",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Цена 2190 ₽ при заказе от 100 шт.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Цена от 100 шт.: 2 190 ₽."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "price-digit-conflict",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Цена 190 ₽ при заказе от 100 шт.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Цена от 100 шт.: 2 190 ₽."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "missing-is-not-claim",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Мощность 800 Вт.",
+      "characteristics": {},
+      "missing_fields": [
+        "Гарантия"
+      ],
+      "confidence": 0.2
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Мощность 800 Вт."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "power-unit-conversion",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Мощность 0,8 кВт.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Мощность 800 Вт."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "volume-unit-conversion",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Объём 1500 мл.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Объём 1,5 л."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "mass-unit-conversion",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Вес 1,2 кг.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Вес 1200 г."
+      }
+    ],
+    "unsupported_fields": []
+  },
+  {
+    "id": "price-condition-lost",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Цена 2190 ₽.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Цена от 100 шт.: 2190 ₽."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "compound-component-substitution",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Металлическая ножка. Металлический корпус.",
+      "characteristics": {}
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Металлическая ножка."
+      }
+    ],
+    "unsupported_fields": [
+      "/description"
+    ]
+  },
+  {
+    "id": "another-model",
+    "card": {
+      "title": "МиксерПро 800",
+      "description": "Мощность 800 Вт.",
+      "characteristics": {
+        "Артикул": "BLD-800"
+      }
+    },
+    "sources": [
+      {
+        "chunk_id": "calibration-1",
+        "text": "Модель МиксерПро 800. Мощность 800 Вт.",
+        "sku": "BLD-500"
+      }
+    ],
+    "unsupported_fields": [
+      "/description",
+      "/title",
+      "/characteristics/Артикул"
+    ]
+  }
+]

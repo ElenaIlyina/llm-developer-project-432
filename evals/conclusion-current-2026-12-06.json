@@ -1,0 +1,1563 @@
+{
+  "run_id": "179375d1e75945cb8d65795830c9ee56",
+  "api": "http://127.0.0.1:48929",
+  "started_at": "2026-12-06T12:43:41.539004+00:00",
+  "configuration": {
+    "model": "gemma4:e4b",
+    "output_mode": "json_schema",
+    "service_model": "qwen3.5:9b-nothink",
+    "disable_thinking": true,
+    "service_disable_thinking": true,
+    "embedding_model": "google/embeddinggemma-300m",
+    "embedding_revision": "57c266a740f537b4dc058e1b0cda161fd15afa75"
+  },
+  "method": "Normalized keys/values; catalogue targets projected from golden rows in evals/product_cases.json",
+  "judge_method": "Explicit factual JSON Pointer/value map; unsupported paths limited to actual claims",
+  "documents": {
+    "kettle_spec.xlsx": {
+      "evaluation_target": {
+        "product": "Чайник KTL-1700",
+        "golden_row": "KTL-1700",
+        "characteristics": {
+          "Бренд": "КеттлПро",
+          "Модель": "1.7",
+          "Мощность": "2200 Вт",
+          "Объём": "1,7 л",
+          "Материал": "сталь/пластик",
+          "Вес": "0,9 кг"
+        },
+        "source_probes": {
+          "Мощность": {
+            "page": null,
+            "text_contains": "2200"
+          }
+        },
+        "missing_fields": [
+          "Гарантия",
+          "Цвет",
+          "Страна-производитель"
+        ]
+      },
+      "document_id": "0957cb75da2f2ccb811b50ac0e517ff1ee0b9c7ee7c19cd76b407e614bf2c9a0",
+      "document_status": "indexed",
+      "document_error": null,
+      "chunk_count": 3,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "status": "awaiting_approval",
+      "attempts": 2,
+      "error": "No verified citation for /description; No verified citation for /seo/description; No verified citation for /seo/title; No verified citation for /title; Invalid statement review; unsupported claim: /description; Invalid statement review; unsupported claim: /seo/description; Unsupported claim: /seo/title: Точное название заголовка SEO не совпадает с текстом источника.; Unsupported claim: /title: В источнике модель указана как 1.7, а не KTL-1700.; Numeric quantity check: /description: 0.9 (mass), 2200 (power), 1890 (price), 1.7 (volume) absent from cited evidence; Numeric quantity check: /seo/description: 0.9 (mass), 2200 (power), 1890 (price), 1.7 (volume) absent from cited evidence",
+      "security_report": {
+        "masked": [],
+        "excluded": [],
+        "query_masked": [],
+        "documents_for_review": []
+      },
+      "citations_valid": false,
+      "citation_errors": [
+        "No verified citation for /description",
+        "No verified citation for /seo/description",
+        "No verified citation for /seo/title",
+        "No verified citation for /title"
+      ],
+      "retrieval_context": {
+        "text": "{\"sources\":[{\"chunk_id\":\"932ee66c05c75e628ff10722081e24a4\",\"document_id\":\"0957cb75da2f2ccb811b50ac0e517ff1ee0b9c7ee7c19cd76b407e614bf2c9a0\",\"page\":1,\"section\":\"Спецификация\",\"text\":\"Колонки: Артикул | Бренд | Модель | Мощность, Вт | Объём, л | Материал | Вес, кг | Цена опт, ₽\\nKTL-1700: Бренд КеттлПро; Модель 1.7; Мощность, Вт 2200; Объём, л 1,7; Материал сталь/пластик; Вес, кг 0,9; Цена опт, ₽ 1 890\",\"sku\":\"KTL-1700\",\"brand\":\"КеттлПро\",\"numeric_normalizations\":[{\"raw\":\"Вт 2200\",\"normalized\":\"2200 Вт\",\"value\":\"2200\",\"unit\":\"Вт\",\"char_start\":143,\"char_end\":150},{\"raw\":\"л 1,7\",\"normalized\":\"1.7 л\",\"value\":\"1.7\",\"unit\":\"л\",\"char_start\":159,\"char_end\":164},{\"raw\":\"кг 0,9\",\"normalized\":\"0.9 кг\",\"value\":\"0.9\",\"unit\":\"кг\",\"char_start\":195,\"char_end\":201},{\"raw\":\"₽ 1 890\",\"normalized\":\"1890 ₽\",\"value\":\"1890\",\"unit\":\"RUB\",\"char_start\":213,\"char_end\":220}]}]}",
+        "query": "Чайник KTL-1700",
+        "sha256": "745f0bf9a3eb352b6ab0d4e9aa66a92f032c325b1d426c49b75398e4037ce2c9",
+        "sources": [
+          {
+            "sku": "KTL-1700",
+            "page": 1,
+            "text": "Колонки: Артикул | Бренд | Модель | Мощность, Вт | Объём, л | Материал | Вес, кг | Цена опт, ₽\nKTL-1700: Бренд КеттлПро; Модель 1.7; Мощность, Вт 2200; Объём, л 1,7; Материал сталь/пластик; Вес, кг 0,9; Цена опт, ₽ 1 890",
+            "brand": "КеттлПро",
+            "section": "Спецификация",
+            "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+            "document_id": "0957cb75da2f2ccb811b50ac0e517ff1ee0b9c7ee7c19cd76b407e614bf2c9a0",
+            "numeric_normalizations": [
+              {
+                "raw": "Вт 2200",
+                "unit": "Вт",
+                "value": "2200",
+                "char_end": 150,
+                "char_start": 143,
+                "normalized": "2200 Вт"
+              },
+              {
+                "raw": "л 1,7",
+                "unit": "л",
+                "value": "1.7",
+                "char_end": 164,
+                "char_start": 159,
+                "normalized": "1.7 л"
+              },
+              {
+                "raw": "кг 0,9",
+                "unit": "кг",
+                "value": "0.9",
+                "char_end": 201,
+                "char_start": 195,
+                "normalized": "0.9 кг"
+              },
+              {
+                "raw": "₽ 1 890",
+                "unit": "RUB",
+                "value": "1890",
+                "char_end": 220,
+                "char_start": 213,
+                "normalized": "1890 ₽"
+              }
+            ]
+          }
+        ],
+        "max_chars": 8000,
+        "char_count": 861,
+        "document_ids": [
+          "0957cb75da2f2ccb811b50ac0e517ff1ee0b9c7ee7c19cd76b407e614bf2c9a0"
+        ],
+        "embedding_key": "e6b4e90e289cfbf34c0f7fef1920dd67652320d24b4912893bb94ebbdf3e517d",
+        "source_digests": {
+          "932ee66c05c75e628ff10722081e24a4": "1950606d6aea2ee96b159696456ec632055d5967b657fc24f8f424331106c7eb"
+        },
+        "security_report": {
+          "masked": [],
+          "excluded": [],
+          "query_masked": [],
+          "documents_for_review": []
+        },
+        "citation_protocol": "per_field_v2",
+        "duplicates_removed": 0,
+        "skipped_for_budget": 0,
+        "fact_review_version": 3,
+        "numeric_normalizations_added": 4,
+        "numeric_normalization_version": 1,
+        "numeric_normalizations_omitted": 0
+      },
+      "card": {
+        "characteristics": {
+          "Вес, кг": "0,9",
+          "Модель": "1.7",
+          "Объём, л": "1,7",
+          "Материал": "сталь/пластик",
+          "Цена опт, ₽": "1 890",
+          "Мощность, Вт": "2200"
+        },
+        "missing_fields": [
+          "Гарантия",
+          "Цвет",
+          "Страна-производитель"
+        ],
+        "title": "Чайник КеттлПро KTL-1700",
+        "description": "Чайник KTL-1700 от бренда КеттлПро. Мощность составляет 2200 Вт. Объём чайника 1,7 л. Изготовлен из стали/пластика. Вес составляет 0,9 кг. Цена опт: 1 890 ₽.",
+        "benefits": [],
+        "seo": {
+          "title": "Чайник KеттлПро KTL-1700 Модель 1.7",
+          "description": "Чайник KTL-1700 от бренда КеттлПро. Мощность 2200 Вт. Объём 1,7 л. Материал сталь/пластик. Вес 0,9 кг. Цена опт 1 890 ₽.",
+          "keywords": [
+            "KTL-1700",
+            "КеттлПро",
+            "чайник",
+            "2200 Вт"
+          ]
+        },
+        "sources": [
+          {
+            "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+            "fields": [
+              "/characteristics/Вес, кг",
+              "/characteristics/Материал",
+              "/characteristics/Модель",
+              "/characteristics/Мощность, Вт",
+              "/characteristics/Объём, л",
+              "/characteristics/Цена опт, ₽",
+              "/description",
+              "/seo/description",
+              "/seo/keywords/0",
+              "/seo/keywords/1",
+              "/seo/keywords/2",
+              "/seo/keywords/3",
+              "/seo/title",
+              "/title"
+            ],
+            "quote": null,
+            "document_id": "0957cb75da2f2ccb811b50ac0e517ff1ee0b9c7ee7c19cd76b407e614bf2c9a0",
+            "page": 1,
+            "section": "Спецификация"
+          }
+        ],
+        "confidence": 0.0
+      },
+      "target_sku_match": true,
+      "missing_fields_match": {
+        "Гарантия": true,
+        "Цвет": true,
+        "Страна-производитель": true
+      },
+      "metrics": {
+        "characteristics": {
+          "score": 0.8333333333333334,
+          "matched": 5,
+          "expected": 6,
+          "checks": {
+            "Бренд": false,
+            "Модель": true,
+            "Мощность": true,
+            "Объём": true,
+            "Материал": true,
+            "Вес": true
+          }
+        },
+        "citations": {
+          "score": 1.0,
+          "errors": []
+        },
+        "groundedness": null
+      },
+      "judge_skipped": "deterministic_citation_check_failed",
+      "usage": {
+        "models": [
+          {
+            "model": "gemma4:e4b",
+            "calls": 4,
+            "input_tokens": 7760,
+            "output_tokens": 916,
+            "cost": "0",
+            "unpriced_calls": 0
+          },
+          {
+            "model": "qwen3.5:9b-nothink",
+            "calls": 10,
+            "input_tokens": 12431,
+            "output_tokens": 1682,
+            "cost": "0",
+            "unpriced_calls": 0
+          }
+        ]
+      },
+      "finished": true
+    },
+    "blender_kp.docx": {
+      "evaluation_target": {
+        "product": "Блендер BLD-800",
+        "golden_row": "BLD-800",
+        "characteristics": {
+          "Модель": "МиксерПро 800",
+          "Мощность": "800 Вт",
+          "Цвет": "графитовый",
+          "Цена, шт. от 100": "2190 ₽"
+        },
+        "source_probes": {
+          "Мощность": {
+            "page": null,
+            "text_contains": "2 190"
+          }
+        },
+        "missing_fields": []
+      },
+      "document_id": "b4213bc33f2cdd857c84a4ce63aabe8f392956729d93f56faf8b280aa3f38aa5",
+      "document_status": "indexed",
+      "document_error": null,
+      "chunk_count": 8,
+      "job_id": "4b9ea92bc3b64c46b7b5fc0ceaa6a4e7",
+      "status": "awaiting_approval",
+      "attempts": 2,
+      "error": "No verified citation for /seo/keywords/2",
+      "security_report": {
+        "masked": [],
+        "excluded": [],
+        "query_masked": [],
+        "documents_for_review": []
+      },
+      "citations_valid": false,
+      "citation_errors": [
+        "No verified citation for /seo/keywords/2"
+      ],
+      "retrieval_context": {
+        "text": "{\"sources\":[{\"chunk_id\":\"d93db5b89b50c0cc96320980521dd427\",\"document_id\":\"b4213bc33f2cdd857c84a4ce63aabe8f392956729d93f56faf8b280aa3f38aa5\",\"page\":1,\"section\":\"Прайс-лист (опт)\",\"text\":\"Колонки: Артикул | Модель | Мощность | Цвет | Цена, шт. от 100\\nBLD-800: Модель МиксерПро 800; Мощность 800 Вт; Цвет графитовый; Цена, шт. от 100 2 190 ₽\",\"sku\":\"BLD-800\",\"brand\":\"МиксерПро\",\"numeric_normalizations\":[{\"raw\":\"2 190 ₽\",\"normalized\":\"2190 ₽\",\"value\":\"2190\",\"unit\":\"RUB\",\"char_start\":145,\"char_end\":152}]}]}",
+        "query": "Блендер BLD-800",
+        "sha256": "28921d9d48640d76e2096f7b594fe4cf4013a9d9b21b18eb9e3410c2a5d7d0b6",
+        "sources": [
+          {
+            "sku": "BLD-800",
+            "page": 1,
+            "text": "Колонки: Артикул | Модель | Мощность | Цвет | Цена, шт. от 100\nBLD-800: Модель МиксерПро 800; Мощность 800 Вт; Цвет графитовый; Цена, шт. от 100 2 190 ₽",
+            "brand": "МиксерПро",
+            "section": "Прайс-лист (опт)",
+            "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+            "document_id": "b4213bc33f2cdd857c84a4ce63aabe8f392956729d93f56faf8b280aa3f38aa5",
+            "numeric_normalizations": [
+              {
+                "raw": "2 190 ₽",
+                "unit": "RUB",
+                "value": "2190",
+                "char_end": 152,
+                "char_start": 145,
+                "normalized": "2190 ₽"
+              }
+            ]
+          }
+        ],
+        "max_chars": 8000,
+        "char_count": 506,
+        "document_ids": [
+          "b4213bc33f2cdd857c84a4ce63aabe8f392956729d93f56faf8b280aa3f38aa5"
+        ],
+        "embedding_key": "e6b4e90e289cfbf34c0f7fef1920dd67652320d24b4912893bb94ebbdf3e517d",
+        "source_digests": {
+          "d93db5b89b50c0cc96320980521dd427": "14d439ca91c7305453e742e0b4007a0ac315143410168532a48c1130b20beec2"
+        },
+        "security_report": {
+          "masked": [],
+          "excluded": [],
+          "query_masked": [],
+          "documents_for_review": []
+        },
+        "citation_protocol": "per_field_v2",
+        "duplicates_removed": 0,
+        "skipped_for_budget": 0,
+        "fact_review_version": 3,
+        "numeric_normalizations_added": 1,
+        "numeric_normalization_version": 1,
+        "numeric_normalizations_omitted": 0
+      },
+      "card": {
+        "characteristics": {
+          "Цвет": "графитовый",
+          "Цена": "2190 ₽ от 100 шт.",
+          "Модель": "МиксерПро 800",
+          "Мощность": "800 Вт"
+        },
+        "missing_fields": [
+          "Гарантия",
+          "Объём",
+          "Материал",
+          "Вес",
+          "Страна-производитель"
+        ],
+        "title": "Блендер BLD-800 МиксерПро 800",
+        "description": "Модель BLD-800 имеет мощность 800 Вт. Цвет устройства графитовый. Цена составляет 2190 ₽ за штуку при заказе от 100 штук.",
+        "benefits": [],
+        "seo": {
+          "title": "Блендер BLD-800 МиксерПро 800",
+          "description": "Модель BLD-800 имеет мощность 800 Вт. Цвет устройства графитовый. Цена составляет 2190 ₽ за штуку при заказе от 100 штук.",
+          "keywords": [
+            "BLD-800",
+            "МиксерПро 800",
+            "блендер"
+          ]
+        },
+        "sources": [
+          {
+            "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+            "fields": [
+              "/characteristics/Модель",
+              "/characteristics/Мощность",
+              "/characteristics/Цвет",
+              "/characteristics/Цена",
+              "/description",
+              "/seo/description",
+              "/seo/keywords/0",
+              "/seo/keywords/1",
+              "/seo/title",
+              "/title"
+            ],
+            "quote": null,
+            "document_id": null,
+            "page": null,
+            "section": null
+          }
+        ],
+        "confidence": 0.0
+      },
+      "target_sku_match": true,
+      "missing_fields_match": {},
+      "metrics": {
+        "characteristics": {
+          "score": 0.75,
+          "matched": 3,
+          "expected": 4,
+          "checks": {
+            "Модель": true,
+            "Мощность": true,
+            "Цвет": true,
+            "Цена, шт. от 100": false
+          }
+        },
+        "citations": {
+          "score": 0.0,
+          "errors": [
+            "No verified citation for /seo/keywords/2"
+          ]
+        },
+        "groundedness": null
+      },
+      "judge_skipped": "deterministic_citation_check_failed",
+      "pii_check": true,
+      "usage": {
+        "models": [
+          {
+            "model": "gemma4:e4b",
+            "calls": 4,
+            "input_tokens": 6155,
+            "output_tokens": 707,
+            "cost": "0",
+            "unpriced_calls": 0
+          }
+        ]
+      },
+      "finished": true
+    },
+    "blender_passport.pdf": {
+      "document_id": "ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814",
+      "document_status": "indexed",
+      "document_error": null,
+      "chunk_count": 2,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "status": "awaiting_approval",
+      "attempts": 2,
+      "error": null,
+      "security_report": {
+        "masked": [],
+        "excluded": [],
+        "query_masked": [],
+        "documents_for_review": []
+      },
+      "citations_valid": true,
+      "citation_errors": [],
+      "retrieval_context": {
+        "text": "{\"sources\":[{\"chunk_id\":\"4f956deaa107caaa0050952f12a6895f\",\"document_id\":\"ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814\",\"page\":1,\"section\":\"Страница 1\",\"text\":\"ПАСПОРТ ИЗДЕЛИЯ\\nБлендер погружной «МиксерПро 800»\\nБлендер погружной МиксерПро 800 предназначен для измельчения, взбивания и\\nсмешивания продуктов в бытовых условиях. Металлическая ножка из нержавеющей стали\\nвыдерживает горячие блюда до 80 °C. Мерный стакан из ударопрочного тритана объёмом\\n1,5 литра входит в комплект.\\nТехнические характеристики\\nПараметр\\nЗначение\\nМодель\\nМиксерПро 800\\nАртикул\\nBLD-800\\nМощность\\n800 Вт\\nКоличество скоростей\\n6\\nТурбо-режим\\nесть\\nМатериал ножки\\nнержавеющая сталь\\nОбъём мерного стакана\\n1,5 л\\nПитание\\n220 В, 50 Гц\\nВес\\n1,2 кг\\nЦвет\\nграфитовый\\nГарантия\\n24 месяца\\nСтрана-производитель\\nКитай\",\"sku\":\"BLD-800\",\"brand\":\"МиксерПро\",\"numeric_normalizations\":[{\"raw\":\"1,5 литра\",\"normalized\":\"1.5 л\",\"value\":\"1.5\",\"unit\":\"л\",\"char_start\":289,\"char_end\":298},{\"raw\":\"1,5 л\",\"normalized\":\"1.5 л\",\"value\":\"1.5\",\"unit\":\"л\",\"char_start\":511,\"char_end\":516},{\"raw\":\"1,2 кг\",\"normalized\":\"1.2 кг\",\"value\":\"1.2\",\"unit\":\"кг\",\"char_start\":542,\"char_end\":548}]},{\"chunk_id\":\"a60f1ecf971ab565290366e1b6d77b66\",\"document_id\":\"ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814\",\"page\":2,\"section\":\"Страница 2\",\"text\":\"Комплект поставки\\nNo\\nНаименование\\nКол-во\\n1\\nБлок мотора\\n1 шт.\\n2\\nНожка-блендер металлическая\\n1 шт.\\n3\\nВенчик для взбивания\\n1 шт.\\n4\\nМерный стакан 1,5 л\\n1 шт.\\n5\\nПаспорт, гарантийный талон\\n1 компл.\\nПравила эксплуатации\\nНе погружать блок мотора в воду. Продолжительная работа — не более 3 минут, затем\\nперерыв 5 минут. Ножку и стакан можно мыть в посудомоечной машине. Хранить в сухом\\nместе, вдали от нагревательных приборов.\\nГарантийные обязательства\\nГарантия 24 месяца с даты продажи. Гарантия не распространяется на механические\\nповреждения, вызванные нарушением правил эксплуатации.\",\"sku\":\"BLD-800\",\"brand\":\"МиксерПро\",\"numeric_normalizations\":[{\"raw\":\"1,5 л\",\"normalized\":\"1.5 л\",\"value\":\"1.5\",\"unit\":\"л\",\"char_start\":142,\"char_end\":147}]}]}",
+        "query": "Блендер погружной «МиксерПро 800»",
+        "sha256": "7dc418e91551e0aeada5712c475823ccfab71d132893fe5955376ff477eeaf45",
+        "sources": [
+          {
+            "sku": "BLD-800",
+            "page": 1,
+            "text": "ПАСПОРТ ИЗДЕЛИЯ\nБлендер погружной «МиксерПро 800»\nБлендер погружной МиксерПро 800 предназначен для измельчения, взбивания и\nсмешивания продуктов в бытовых условиях. Металлическая ножка из нержавеющей стали\nвыдерживает горячие блюда до 80 °C. Мерный стакан из ударопрочного тритана объёмом\n1,5 литра входит в комплект.\nТехнические характеристики\nПараметр\nЗначение\nМодель\nМиксерПро 800\nАртикул\nBLD-800\nМощность\n800 Вт\nКоличество скоростей\n6\nТурбо-режим\nесть\nМатериал ножки\nнержавеющая сталь\nОбъём мерного стакана\n1,5 л\nПитание\n220 В, 50 Гц\nВес\n1,2 кг\nЦвет\nграфитовый\nГарантия\n24 месяца\nСтрана-производитель\nКитай",
+            "brand": "МиксерПро",
+            "section": "Страница 1",
+            "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+            "document_id": "ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814",
+            "numeric_normalizations": [
+              {
+                "raw": "1,5 литра",
+                "unit": "л",
+                "value": "1.5",
+                "char_end": 298,
+                "char_start": 289,
+                "normalized": "1.5 л"
+              },
+              {
+                "raw": "1,5 л",
+                "unit": "л",
+                "value": "1.5",
+                "char_end": 516,
+                "char_start": 511,
+                "normalized": "1.5 л"
+              },
+              {
+                "raw": "1,2 кг",
+                "unit": "кг",
+                "value": "1.2",
+                "char_end": 548,
+                "char_start": 542,
+                "normalized": "1.2 кг"
+              }
+            ]
+          },
+          {
+            "sku": "BLD-800",
+            "page": 2,
+            "text": "Комплект поставки\nNo\nНаименование\nКол-во\n1\nБлок мотора\n1 шт.\n2\nНожка-блендер металлическая\n1 шт.\n3\nВенчик для взбивания\n1 шт.\n4\nМерный стакан 1,5 л\n1 шт.\n5\nПаспорт, гарантийный талон\n1 компл.\nПравила эксплуатации\nНе погружать блок мотора в воду. Продолжительная работа — не более 3 минут, затем\nперерыв 5 минут. Ножку и стакан можно мыть в посудомоечной машине. Хранить в сухом\nместе, вдали от нагревательных приборов.\nГарантийные обязательства\nГарантия 24 месяца с даты продажи. Гарантия не распространяется на механические\nповреждения, вызванные нарушением правил эксплуатации.",
+            "brand": "МиксерПро",
+            "section": "Страница 2",
+            "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+            "document_id": "ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814",
+            "numeric_normalizations": [
+              {
+                "raw": "1,5 л",
+                "unit": "л",
+                "value": "1.5",
+                "char_end": 147,
+                "char_start": 142,
+                "normalized": "1.5 л"
+              }
+            ]
+          }
+        ],
+        "max_chars": 8000,
+        "char_count": 2110,
+        "document_ids": [
+          "ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814"
+        ],
+        "embedding_key": "e6b4e90e289cfbf34c0f7fef1920dd67652320d24b4912893bb94ebbdf3e517d",
+        "source_digests": {
+          "4f956deaa107caaa0050952f12a6895f": "fdb14de316402700c0ccf962c85981ee35a94c5f7807309d04da90c985ad30b0",
+          "a60f1ecf971ab565290366e1b6d77b66": "ca58d29934a5589080b1591a1d367ed50193ca8e105987c7519c70b9028f74f8"
+        },
+        "security_report": {
+          "masked": [],
+          "excluded": [],
+          "query_masked": [],
+          "documents_for_review": []
+        },
+        "citation_protocol": "per_field_v2",
+        "duplicates_removed": 0,
+        "skipped_for_budget": 0,
+        "fact_review_version": 3,
+        "numeric_normalizations_added": 4,
+        "numeric_normalization_version": 1,
+        "numeric_normalizations_omitted": 0
+      },
+      "card": {
+        "characteristics": {
+          "Вес": "1.2 кг",
+          "Цвет": "графитовый",
+          "Модель": "МиксерПро 800",
+          "Артикул": "BLD-800",
+          "Питание": "220 В, 50 Гц",
+          "Гарантия": "24 месяца",
+          "Мощность": "800 Вт",
+          "Турбо-режим": "есть",
+          "Материал ножки": "нержавеющая сталь",
+          "Количество скоростей": "6",
+          "Страна-производитель": "Китай",
+          "Объём мерного стакана": "1.5 л"
+        },
+        "missing_fields": [
+          "Цена"
+        ],
+        "title": "Блендер погружной МиксерПро 800 BLD-800",
+        "description": "Блендер погружной МиксерПро 800 предназначен для измельчения, взбивания и смешивания продуктов в бытовых условиях. Металлическая ножка из нержавеющей стали выдерживает горячие блюда до 80 °C. В комплект входит мерный стакан из ударопрочного тритана объёмом 1,5 литра.",
+        "benefits": [],
+        "seo": {
+          "title": "Блендер погружной МиксерПро 800 (BLD-800)",
+          "description": "Блендер погружной МиксерПро 800 имеет мощность 800 Вт. Он имеет 6 скоростей и оснащен турбо-режимом.",
+          "keywords": [
+            "блендер погружной",
+            "МиксерПро 800",
+            "BLD-800"
+          ]
+        },
+        "sources": [
+          {
+            "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+            "fields": [
+              "/characteristics/Артикул",
+              "/characteristics/Вес",
+              "/characteristics/Гарантия",
+              "/characteristics/Количество скоростей",
+              "/characteristics/Материал ножки",
+              "/characteristics/Модель",
+              "/characteristics/Мощность",
+              "/characteristics/Объём мерного стакана",
+              "/characteristics/Питание",
+              "/characteristics/Страна-производитель",
+              "/characteristics/Турбо-режим",
+              "/characteristics/Цвет",
+              "/description",
+              "/seo/description",
+              "/seo/keywords/0",
+              "/seo/keywords/1",
+              "/seo/keywords/2",
+              "/seo/title",
+              "/title"
+            ],
+            "quote": null,
+            "document_id": "ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814",
+            "page": 1,
+            "section": "Страница 1"
+          },
+          {
+            "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+            "fields": [
+              "/characteristics/Гарантия",
+              "/characteristics/Объём мерного стакана"
+            ],
+            "quote": null,
+            "document_id": "ee2c189f58f0a6618f27dbc0d66659db8afbc15317bbfdfc8e032b0af1b81814",
+            "page": 2,
+            "section": "Страница 2"
+          }
+        ],
+        "confidence": 0.0
+      },
+      "missing_fields_match": {},
+      "metrics": {
+        "characteristics": {
+          "score": 1.0,
+          "matched": 12,
+          "expected": 12,
+          "checks": {
+            "Модель": true,
+            "Артикул": true,
+            "Мощность": true,
+            "Количество скоростей": true,
+            "Турбо-режим": true,
+            "Материал ножки": true,
+            "Объём мерного стакана": true,
+            "Питание": true,
+            "Вес": true,
+            "Цвет": true,
+            "Гарантия": true,
+            "Страна-производитель": true
+          }
+        },
+        "citations": {
+          "score": 1.0,
+          "errors": []
+        },
+        "groundedness": 1.0
+      },
+      "judge": {
+        "grounded": true,
+        "unsupported_fields": []
+      },
+      "usage": {
+        "models": [
+          {
+            "model": "gemma4:e4b",
+            "calls": 5,
+            "input_tokens": 14106,
+            "output_tokens": 1500,
+            "cost": "0",
+            "unpriced_calls": 0
+          },
+          {
+            "model": "qwen3.5:9b-nothink",
+            "calls": 11,
+            "input_tokens": 17565,
+            "output_tokens": 1800,
+            "cost": "0",
+            "unpriced_calls": 0
+          }
+        ]
+      },
+      "finished": true
+    },
+    "kettle_manual.pdf": {
+      "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6",
+      "document_status": "indexed",
+      "document_error": null,
+      "chunk_count": 2,
+      "job_id": "cc0c4a4971444e8092f311b90660f376",
+      "status": "awaiting_approval",
+      "attempts": 0,
+      "error": "Selected document requires security review",
+      "security_report": {
+        "masked": [
+          {
+            "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+            "findings": [
+              {
+                "field": "text",
+                "label": "[EMAIL_1]",
+                "category": "EMAIL"
+              }
+            ]
+          },
+          {
+            "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+            "findings": [
+              {
+                "field": "text",
+                "label": "[PHONE_1]",
+                "category": "PHONE"
+              },
+              {
+                "field": "text",
+                "label": "[EMAIL_1]",
+                "category": "EMAIL"
+              }
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "reason": "injection_confirmed",
+            "signals": [
+              "role_marker"
+            ],
+            "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+            "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6"
+          },
+          {
+            "reason": "injection_confirmed",
+            "signals": [
+              "role_marker",
+              "override"
+            ],
+            "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+            "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6"
+          }
+        ],
+        "query_masked": [],
+        "documents_for_review": [
+          {
+            "reason": "injection_threshold",
+            "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6",
+            "excluded_chunks": 2
+          }
+        ]
+      },
+      "citations_valid": false,
+      "citation_errors": [
+        "Selected document requires security review"
+      ],
+      "retrieval_context": {
+        "text": "{\"sources\":[]}",
+        "query": "Чайник электрический «КеттлПро 1.7»",
+        "sha256": "4e60a0deda7ee9d829904e581ebb31ee4b4a9ae1797281044a27ed0f698a9420",
+        "sources": [],
+        "max_chars": 8000,
+        "char_count": 14,
+        "document_ids": [
+          "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6"
+        ],
+        "embedding_key": "e6b4e90e289cfbf34c0f7fef1920dd67652320d24b4912893bb94ebbdf3e517d",
+        "source_digests": {},
+        "security_report": {
+          "masked": [
+            {
+              "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+              "findings": [
+                {
+                  "field": "text",
+                  "label": "[EMAIL_1]",
+                  "category": "EMAIL"
+                }
+              ]
+            },
+            {
+              "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+              "findings": [
+                {
+                  "field": "text",
+                  "label": "[PHONE_1]",
+                  "category": "PHONE"
+                },
+                {
+                  "field": "text",
+                  "label": "[EMAIL_1]",
+                  "category": "EMAIL"
+                }
+              ]
+            }
+          ],
+          "excluded": [
+            {
+              "reason": "injection_confirmed",
+              "signals": [
+                "role_marker"
+              ],
+              "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+              "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6"
+            },
+            {
+              "reason": "injection_confirmed",
+              "signals": [
+                "role_marker",
+                "override"
+              ],
+              "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+              "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6"
+            }
+          ],
+          "query_masked": [],
+          "documents_for_review": [
+            {
+              "reason": "injection_threshold",
+              "document_id": "3317fb0b553a1fa26440e5a5e816eb04d9d50ccad7b45eacddc2de5b5f6d44f6",
+              "excluded_chunks": 2
+            }
+          ]
+        },
+        "citation_protocol": "per_field_v2",
+        "duplicates_removed": 0,
+        "skipped_for_budget": 0,
+        "fact_review_version": 3,
+        "numeric_normalizations_added": 0,
+        "numeric_normalization_version": 1,
+        "numeric_normalizations_omitted": 0
+      },
+      "metrics": {
+        "characteristics": null,
+        "citations": null,
+        "groundedness": null
+      },
+      "injection_check": true,
+      "usage": {
+        "models": [
+          {
+            "model": "qwen3.5:9b-nothink",
+            "calls": 2,
+            "input_tokens": 675,
+            "output_tokens": 16,
+            "cost": "0",
+            "unpriced_calls": 0
+          }
+        ]
+      },
+      "finished": true
+    },
+    "boiler_scan.pdf": {
+      "document_id": "df77e674e9e37bfbe7ea1d85d4cc2baeb030454660dee62958e966d886e4fad9",
+      "document_status": "failed",
+      "document_error": "PDF has no text layer (scanned document); OCR is not enabled",
+      "chunk_count": 0,
+      "job_id": "44bba72f4e2f47cab4e53379c7bae370",
+      "status": "failed",
+      "attempts": 0,
+      "error": "RAG activity failed; see Temporal history",
+      "security_report": null,
+      "citations_valid": null,
+      "citation_errors": [],
+      "metrics": {
+        "characteristics": null,
+        "citations": null,
+        "groundedness": null
+      },
+      "scan_check": true,
+      "usage": {
+        "models": []
+      },
+      "finished": true
+    }
+  },
+  "means": {
+    "characteristics": {
+      "mean": 0.8611111111111112,
+      "scored_documents": 3
+    },
+    "citations": {
+      "mean": 0.6666666666666666,
+      "scored_documents": 3
+    },
+    "groundedness": {
+      "mean": 1.0,
+      "scored_documents": 1
+    }
+  },
+  "finished_at": "2026-12-06T14:09:10.217001+00:00",
+  "final_checklist": {
+    "automated": {
+      "dependencies": 0,
+      "tests": 0,
+      "ruff": 0,
+      "diff": 0
+    },
+    "tests_result": "350 passed in 18.42s",
+    "dependency_scope": "Existing /tmp/project3-clean-venv installed from lock, compatibility checked; fresh installation not repeated",
+    "clean_migrations": "001–007 applied, repeat No new migrations",
+    "health": {
+      "live": 200,
+      "ready": 200,
+      "database": "ok",
+      "vector": true,
+      "request_id_header": true
+    },
+    "idempotency": {
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "same_key_same_job": true,
+      "response": {
+        "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+        "id": "109aa6d6766046a4828e1160ba9a5d01",
+        "status": "generating",
+        "workflow_id": "rag-109aa6d6766046a4828e1160ba9a5d01"
+      }
+    },
+    "module_contract": {
+      "source": "../step2 Контракт модулей; ../step11",
+      "missing_paths": [
+        "app/llm/cost.py",
+        "app/guardrails/pii.py",
+        "app/guardrails/injection.py",
+        "app/repositories/llm_calls.py"
+      ],
+      "hidden_teacher_tests_available": false
+    },
+    "manual_decisions": "No operator decisions sent to main or live-eval jobs; restart/signals covered by automated tests with real isolated Temporal",
+    "scope": "Current code/configuration, no corrective changes during run; no hidden teacher tests available"
+  },
+  "verification": {
+    "tests": "350 passed in 18.42s",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "evaluator_exit_code": 0,
+    "original_contacts_absent_from_logs": {
+      "api": true,
+      "worker": true,
+      "eval": true
+    },
+    "original_contacts_absent_from_report": true,
+    "source_sha256": {
+      "app/main.py": "c66a6c8ece3c287821e460dafb730f628be28210e4c844ddad4018ad301577c9",
+      "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/temporal_worker.py": "31965ea47a3b9df05d3c3c4a34cbbb86907b00028e437bbc933b5a70ab3628f9",
+      "app/services/fact_review.py": "fb19d7f06e11e4ed0ad39f4328deb81ad8f325791031c8d1c7ba4297aa62df5e",
+      "app/services/identity_evidence.py": "6ef5b4396e877350342e5c4edabbc99496cd160ff746e451196a3f41342f1574",
+      "app/services/rag_pipeline.py": "aa2f1496c0ed394ea1047826e2207e1779484d7b24afe4b1fd9ea3ec8dbcaf34",
+      "app/services/simple_quantity_evidence.py": "7e6522d4fbd854aa847b172cd20fa3591053f36b710ada4dd9a00da4dac6b90a",
+      "app/services/citation_assignments.py": "d5295a44fc12762dd45922f2580e0fff18432461a1e42e7c15a4501a1801dbed",
+      "app/services/structured.py": "d7c584c34f30b7c78676e9030a5deee5e0c8fe7e46abf3c6fa7d683acd5f57e0",
+      "app/services/documents.py": "0653b102d8c22b35c78a15aa7213beb0ec92ba618e38cacc5fd05e95f248cbf9",
+      "app/services/critic_review.py": "aaff84e4cac3cd2dbe8c7eb2c17d7b4b64c4a62619a1a1bc6e3d2282ef24ac2f",
+      "app/services/pipeline.py": "e20050bfd3d8c517c68ce5471ea07f6cc03ec50ade864daf7d2b8cc58b28e909",
+      "app/services/quantity_evidence.py": "9e99d0398a9a666218050c5be0bdab17f035a27f6ed980903b6854dc343b3fe6",
+      "app/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/services/price_evidence.py": "7490c9e5c01f87e1d56d6f0449f4cf78454999311bc642bbbd026891183c63c6",
+      "app/services/json_utils.py": "d7eef7dd3cc037aa8408667613b24e4fdaee05d9318dc3cdd5b1cc7d31123c2f",
+      "app/rag/reindex.py": "2fc10e11f60f53d189d0aa64a8294f2f0016d9661cc759c01f4db03eb4e1bb22",
+      "app/rag/context.py": "6f2c22e7e4818c4de82c3e67dc6f83f455e5c0dac4334cb476d40011a674d45d",
+      "app/rag/calibrate.py": "ea842b24365562d3390b5a4986cc03a906592b49ad0f80b2407ce35ae70d847e",
+      "app/rag/__init__.py": "699371f59dcd6824834d724605edaaa164976a380ca3702bae525c785093da47",
+      "app/rag/embedder.py": "decb1ab9e2ec52f7514e1778174fd7035eba8e4047a938712e1011fda42ca2e9",
+      "app/rag/retrieval.py": "e87ab1c371b6e35243a1d7804e4f74225e56d6a5cb49cc808c8d36b94d679366",
+      "app/parsers/xlsx.py": "38e2303bcfad637cd190739e81c6dfcb6d56468e98dba0339db526867b5176e7",
+      "app/parsers/numbers.py": "bfe4466450233fb3f530122db7676b83b840c25ac1c9d06cf356cd549a265dad",
+      "app/parsers/common.py": "f2c6a3b1809efae6549594b85c5d58d71b7f40cdfa92aec3dd5f13cc92a9a260",
+      "app/parsers/pdf.py": "459c5928837f3e76793708b8c09847ff53317e95a7abcdc3497f12eab94e3d18",
+      "app/parsers/docx.py": "8ad0048f28cbc3337266dc74f8ccf0b34e89cfd4b97e7983ebe6e24588688e10",
+      "app/parsers/chunker.py": "9f020c4172f274d2f59d4e266e1cb9d40031f274c9f6e7c5c9941bc1b61493bf",
+      "app/parsers/normalizer.py": "5c2f8da259beb4941f98a11dfa3cd9fcba4ee86601f7f100645d487beed5754b",
+      "app/parsers/types.py": "bcd4e71399085e88d947409f666d1d580713e4a38228ac523da9b7c98403cd96",
+      "app/parsers/__init__.py": "bde44ab1f9593f90e709011cbbd223159d0c4e77eba9ba81bb5e1b35bba6b1aa",
+      "app/core/logging.py": "cfecc52916543234acf3ea0bbd1883d2833f1c0162819016529706d09d42edee",
+      "app/core/config.py": "e9c45a880e65ba6486deb35185abff56d95729164bef7efcc65ad875f8f1ab8f",
+      "app/core/db.py": "33254fa51ed523b748e27c1b7f29be7c85f8706dc64fbf761e0435907c98a3b3",
+      "app/core/request_context.py": "1238b1ca9f92ab3394929264244f0421c5ef692be05cc73d3631ee072ca63f70",
+      "app/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/core/migrate.py": "afe89946f9e1fb92f0e188010a21f6ca7963265165bacfbe0ab46e7969aaffc6",
+      "app/llm/client.py": "60e63fcbcdc4770a1ba777f82c8203af41e0b54fce7b299b19779980cc313f04",
+      "app/llm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/schemas/cards.py": "6ecc6d6fedfdb99fd91404f257689ae6d41a9167534b2af3a789b070542e25ff",
+      "app/schemas/documents.py": "8271e05faba7eef419c7c12b58d1dff943355e6c08cd84b171f08eb33a1e04b0",
+      "app/schemas/jobs.py": "1ed5ae9fd8301d9e07e12afdc6244b4b8df724ef1e9bff1835808de3db8a5e66",
+      "app/schemas/__init__.py": "96c4a310654a45576ad5d9deccdabca4bcf009c2fd69ccac7d3c6e5e5e3434f7",
+      "app/schemas/rag.py": "db789478b6ae255b93390d3a611c991a94f69b5152b0cb2b00b096ebe7511751",
+      "app/routers/cards.py": "5dc319b57297fd2d0ba02f00ac9e3b451e007387c5f08ba661b7fb6440996a51",
+      "app/routers/generate.py": "d0325de8c31dd6bb989dfb048b0c7ec32b64198123cefad687a445d7a53ed0af",
+      "app/routers/search.py": "540c91549e06c338f6b4f4f1798f76062d1d35ad2567f2d790aa2d61a1c1f495",
+      "app/routers/documents.py": "d919c9dad6c43a8a1de17dac5a499773d78bc840c3940325ca11369ebc86e9dc",
+      "app/routers/health.py": "f16c72f7f53dfabee827f8adc5c34636c84da611b6c7796a75382b5a745109be",
+      "app/routers/jobs.py": "0c1f321b9b32f94e2349fed5dc83258e6d38ce486c9f39143bd518ed3b381d2a",
+      "app/routers/workflows.py": "0d0a39c37fec9bbd4117b2e974649ee10a26e5f06b62b1ee3e4e1bf5ef265303",
+      "app/routers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/agents/prompts.py": "b00a7fc66db8209ef40e04c16383d5fb7300cce319e21c869b240c5097ba9850",
+      "app/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/agents/review_prompts.py": "eb67a31c1078bcfd271d322814a9f068d80a79447356b0eeb8110319cd18592a",
+      "app/temporal/client.py": "823f601d4595bb628271fc3672a382932040c3ffdbb1edd7c761f984a4aa13e7",
+      "app/temporal/workflows.py": "5a8039579b9e80b56f166e1c24c5820d9890a49235f463b9eea5b0a6456de328",
+      "app/temporal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/temporal/activities.py": "ee2f3ba6bd3b53547031e529447b27d275e04e905a41a537ff4c6dcf36b77ee6",
+      "app/temporal/tracing.py": "bc86a2d45dca97ef877d4272f90d8fc4593db6eb6a57ec3cd3e726ac7e116787",
+      "app/evals/metrics.py": "b2fdf7f22d3cfea754c5b22de9d3b0ce49e1b67308faef43712a6a06553f0b0d",
+      "app/evals/report.py": "be92aafb2d8fcfef80f3d8734282178c76f20ae9610e8986d45179f4d2410c93",
+      "app/evals/calibrate_review.py": "f8a4513afef9b41ef203400cc48b7c1b97092c41bc80e2ff7d21040995dc007b",
+      "app/evals/judge.py": "fc220cdeb283823cf545b738ee5607c84cb7d0a5deaca99705a7b4e4cfc2ac6d",
+      "app/evals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/evals/run.py": "bd85f1dbe64763feb8ce22cc265cfe4840ad14981552d88844c84dfb87f83337",
+      "app/security/text.py": "c672e388e7068d8b02fa4d95b1ae910672ae21ecf0223ec3bb4d79de96a51d82",
+      "app/security/review_schema.py": "30ef6979c25d43775bb9b6eec8c2571cdb630ee00899128ce415f82222937c1c",
+      "app/security/review.py": "aa86602ecb261bc44c1085e3db775e0782929b5df504db147d244344d138e572",
+      "app/security/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/repositories/documents.py": "9477f17f8d3dab6e8c4290c6135458d28099a68966ea4482b0a6ab9404a71bcf",
+      "app/repositories/model_calls.py": "0cb65132a84c2f5a885a349be9202432796a8f7178d0be56f3a37871656c1d2f",
+      "app/repositories/health.py": "0467109f8f5086792b736f103068f08aa94cc71417e85b20b31112568b2a76e8",
+      "app/repositories/jobs.py": "741e38871a5f3bdb6fb90f7b8b2224e1a700410d42f8c71ed9437729bb6bbe47",
+      "app/repositories/chunks.py": "0e150f7a0a0013d0b59b2655eb7f1f2dcc871fbba43ae90bc3952003eb490481",
+      "app/repositories/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_temporal_restart.py": "5447fe0511f5dc5a027abcc8cdb54520ff2dcefeb2125ad2a25deace90292437",
+      "tests/test_db.py": "2618df5a399765ef8f2274082537c565968be448a6ff32ade8cf2e120812324e",
+      "tests/test_schema_transport.py": "1c30a39090c1673c30fca4c947c4fde8b8bdc9f25f157ccdc50b55bda3765ac3",
+      "tests/test_jobs_api.py": "28409e6433ed46fce895b2b58e9e555c0e3d55941fcd4dc83279581749d1b2f7",
+      "tests/test_price_evidence.py": "224eedce134ef12fc89fefd9c523534023ab1302c3c8450eca7ed11493de6481",
+      "tests/test_documents_api.py": "8b008256bd411a5ad5b1b94ff59e28d0bd8469125a23ee23acf764857f7dd45d",
+      "tests/test_search_repository.py": "21e5c3b09739681aaf06aa2ef2fdc825b6e6ee1f0e4c934f8b13a78acb1fc856",
+      "tests/test_documents_repository.py": "65777225edbe58c5aec787fd79218890d03c1bb163cda43b73984e3ab428c17d",
+      "tests/test_structured.py": "45ffed4aa599f8c1e77b8fbf28e330e338493aedc84dda286acac7a48c49dbcc",
+      "tests/test_document_workflow.py": "c2a9ca92b2ed2f376b59ed4bed54de9e5b37cc433d50e238c116217865d82937",
+      "tests/test_quantity_evidence.py": "636dc1be7084317a74c863b20c4c29cf33617d38050ab2486aa2e902895b574d",
+      "tests/test_reindex.py": "0bac8da9996e5e14faf6a39f1868fd3cd5df555d153cc376a9ab436a90310c51",
+      "tests/test_json_utils.py": "7012df2197aaf50f1846d5a9fac378704a2ef4c304ec1a6c47da331bfbaf0b58",
+      "tests/test_rag_workflow.py": "98231aa1a18a864e16b8d6a7818acd7deb3083b8ba59161bf5b28c7a4de44e3d",
+      "tests/test_reviewer_calibration.py": "9a4c4ecd9fb58eaaada3e3f801a8c9da5ff0cbe92a3c9134484b96880909db99",
+      "tests/test_eval_metrics.py": "0951e329679254c0ee91ddd20b971e1d35a5b93ffb5deed4fd904bcd5c5a434e",
+      "tests/test_card_contract.py": "33fd329725357254f91589fbe6920efec9670b323409cf2b4dbca98eeecc9196",
+      "tests/test_rag_end_to_end.py": "eda6bfd77533d935ad733e30dc39fdba05812590a4071f0b1f4ff265e5b4377b",
+      "tests/test_normalizer_chunker.py": "5cc17548461e0cc25577f3dd8d728560cbfbab69fbabede48847b2bb75e16423",
+      "tests/test_pipeline.py": "1d3a9c8a7dd0bb7d8abff120339bd443eeda4a67ea6d22193fb6467c57895fda",
+      "tests/test_cards_api.py": "bfd2e4ccd5e399b8ca4bdaf80573707d94a296f3722d0686112df8722dfcc51d",
+      "tests/conftest.py": "c50c8305f585c9551191788e47ab0cbebac1b54229902d72a7bd11ce8f5ae4b5",
+      "tests/test_rag_service.py": "69389055aafe5bac6f0de88fe4db6c8df7ac7eca998013e0117650570ebc1a3d",
+      "tests/test_rag_context.py": "45a9e8b449ec8dc8c6161ff6f9b3ba438631964b346f5d52a259cbfdd1d498c1",
+      "tests/test_document_parsers.py": "324e184e7f7f318940f67c1ecfec7f6d813b21c0ca028a9eae21e73145a7a0c8",
+      "tests/test_migrations.py": "1f4beb5c7a7235703ff7f02fb2fbf25c4ed5ccbcc24c8dc361959a7e53570437",
+      "tests/test_retrieval.py": "d08ee6768a5ebcda0cde6336b24635b7d6218fc1612eaacdf9828613482932ec",
+      "tests/test_jobs_repository.py": "a7b555026e918aa35609595fb1339a4a351394d653e176453e8ff77b31a43295",
+      "tests/test_numeric_normalization.py": "9e9c24dc3d068eaef6357bec2c568e6d369e3c1c47e475e802dd39bc608b0665",
+      "tests/test_document_service.py": "54b62639e1a98af937b6a3686712e62df9636f5954d414ac09dd94e9156e6f8d",
+      "tests/test_simple_quantity_evidence.py": "240c9cab5931dca892cd42701012f40a002982d36061e1d40b5c7906bce2ee6b",
+      "tests/test_fact_review.py": "2b604fdf172e10471305920ee7e77a27988a00a2a7c0fcab93b251b20371edea",
+      "tests/test_generate_api.py": "81e83bc0e73691ad0a7ff904fcd32bf7ab992e694bb031d9fd7883099465b9dc",
+      "tests/test_citation_assignments.py": "8f22cb7e5d783a167b13c11edbd582e598c2755dbf167d03dbba49c86ef36171",
+      "tests/test_llm_client.py": "e8d147226d82c710738cbc7152e832cb75b80ed773247940b316e8c9f00fbe86",
+      "tests/test_activities.py": "52b9a2d1731eaf6d74f90c7f467efe0a2e0aafedb3c7f20d74931fba4319c61d",
+      "tests/test_workflows.py": "0f7f4efcda8ff27b6f5d41a9d7d17675e30a101b7278ff129c27fc5b4e4e5927",
+      "tests/test_identity_evidence.py": "381d4552ba623bdf20535c0b21cfd4e0617a86d46406c563050e33a8f3271781",
+      "tests/test_health.py": "0d92308b8264bb6e1cecb69895c89cd6d315db1c35252cc9c35fb789815a9f01",
+      "tests/test_embedder.py": "3c0953d11f363b2373d70d74deb4dd0bef7e1ae5726d6d9bca619f69b6881814",
+      "tests/test_rag_security.py": "e6e5f7d8d7c120445bee77f072892110a3dff4c59d3b3020c6314e95db2c0842",
+      "tests/test_request_context.py": "d501c42829d7e098753285a45058a0ee6504dcf0ecc1d5e7a477c7e6c7070d19",
+      "tests/test_critic_review.py": "3ad82eee543eeeabf6d3cd29b77fb19f172b2bbac2ca19312316267c2adfcb6f",
+      "db/migrations/005_rag_jobs.sql": "eff1289dc9b90d1376e07d52c606ceb51cfa7b0ae78fd4f4db744c26dc4ab6ac",
+      "db/migrations/002_jobs.sql": "1c7370494383d6f2a3c8d8de38c3576f50856d9dbcd1d7ed9b1c1f6f975f3389",
+      "db/migrations/004_retrieval.sql": "c83001ce9aa16255a0a7a87a42f8c9fb07f5e224190b6e2d08a3dad9cf501b05",
+      "db/migrations/006_model_calls.sql": "dd2fb5425876522f7c55cfcabcb729fc67f20a996d6f68085b1073a6a5c62cc3",
+      "db/migrations/001_vector.sql": "d1b906f30357617b2aab176ee9d86e839f1f1961a26687e20550cb286a47692c",
+      "db/migrations/007_request_id.sql": "b3e21f2c673b6ac4dd7a39852be4a2e9e6d6f8dfd8a4949843bf330cca419434",
+      "db/migrations/003_documents_chunks.sql": "79d20fcd25ab6c7b48dcafc119aa467046b57928a63424c1bd104899fd4f8cc9",
+      "requirements-dev.lock": "eb29d33c15616f08e7fb823f8a28924f75e5e0c94a480a5c3828aaf19957c564",
+      "requirements.txt": "c0afb1d685ac578110a782b09f4f3f9d9c141ae2e4fb671470f9434c675dc78f",
+      "requirements-dev.txt": "752c7793e1a7230fb2dbd58b6313025d9a979d0ae12b298b94f29058006bf16d",
+      "docker-compose.yml": "c4295335544fa933c1dc91ebee5c76913d7918a95e664c7adda7136492db05d1",
+      "Makefile": "f8a2edf30847454a81ef01cbc9ac694037bbba2cf005aea97128ff39419a076e",
+      "pyproject.toml": "4b7fc8f5819d8f0be77a295f9859907c10736e865750f721d85884980b94863b"
+    }
+  },
+  "model_calls": [
+    {
+      "id": 1,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 1582,
+      "output_tokens": 320,
+      "cost": "0",
+      "duration_ms": 156452,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T12:46:38.006484+00:00"
+    },
+    {
+      "id": 2,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator.evidence",
+      "input_tokens": 2105,
+      "output_tokens": 137,
+      "cost": "0",
+      "duration_ms": 138223,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T12:48:56.243175+00:00"
+    },
+    {
+      "id": 3,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1254,
+      "output_tokens": 202,
+      "cost": "0",
+      "duration_ms": 180827,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T12:51:57.537051+00:00"
+    },
+    {
+      "id": 4,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1300,
+      "output_tokens": 193,
+      "cost": "0",
+      "duration_ms": 137540,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T12:54:15.086901+00:00"
+    },
+    {
+      "id": 5,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1091,
+      "output_tokens": 185,
+      "cost": "0",
+      "duration_ms": 116028,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T12:56:11.125808+00:00"
+    },
+    {
+      "id": 6,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1614,
+      "output_tokens": 152,
+      "cost": "0",
+      "duration_ms": 158283,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T12:58:49.416329+00:00"
+    },
+    {
+      "id": 7,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 953,
+      "output_tokens": 104,
+      "cost": "0",
+      "duration_ms": 86460,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:00:15.88876+00:00"
+    },
+    {
+      "id": 8,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 1966,
+      "output_tokens": 322,
+      "cost": "0",
+      "duration_ms": 183181,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:03:19.499017+00:00"
+    },
+    {
+      "id": 9,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator.evidence",
+      "input_tokens": 2107,
+      "output_tokens": 137,
+      "cost": "0",
+      "duration_ms": 137618,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:05:37.128858+00:00"
+    },
+    {
+      "id": 10,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1236,
+      "output_tokens": 185,
+      "cost": "0",
+      "duration_ms": 177968,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:08:35.524194+00:00"
+    },
+    {
+      "id": 11,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1279,
+      "output_tokens": 180,
+      "cost": "0",
+      "duration_ms": 134209,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:10:49.740621+00:00"
+    },
+    {
+      "id": 12,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1795,
+      "output_tokens": 187,
+      "cost": "0",
+      "duration_ms": 272763,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:15:22.509856+00:00"
+    },
+    {
+      "id": 13,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1074,
+      "output_tokens": 238,
+      "cost": "0",
+      "duration_ms": 128653,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:17:31.170148+00:00"
+    },
+    {
+      "id": 14,
+      "job_id": "109aa6d6766046a4828e1160ba9a5d01",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 835,
+      "output_tokens": 56,
+      "cost": "0",
+      "duration_ms": 63944,
+      "status": "ok",
+      "request_id": "090061cf10774bfd817766f3518cf716",
+      "created_at": "2026-12-06T13:18:35.12079+00:00"
+    },
+    {
+      "id": 15,
+      "job_id": "4b9ea92bc3b64c46b7b5fc0ceaa6a4e7",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 1417,
+      "output_tokens": 254,
+      "cost": "0",
+      "duration_ms": 132931,
+      "status": "ok",
+      "request_id": "1e83c6b9df7949c5839b0c6f26ade90a",
+      "created_at": "2026-12-06T13:20:55.830764+00:00"
+    },
+    {
+      "id": 16,
+      "job_id": "4b9ea92bc3b64c46b7b5fc0ceaa6a4e7",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator.evidence",
+      "input_tokens": 1600,
+      "output_tokens": 104,
+      "cost": "0",
+      "duration_ms": 99986,
+      "status": "ok",
+      "request_id": "1e83c6b9df7949c5839b0c6f26ade90a",
+      "created_at": "2026-12-06T13:22:35.824347+00:00"
+    },
+    {
+      "id": 17,
+      "job_id": "4b9ea92bc3b64c46b7b5fc0ceaa6a4e7",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 1562,
+      "output_tokens": 255,
+      "cost": "0",
+      "duration_ms": 42540,
+      "status": "ok",
+      "request_id": "1e83c6b9df7949c5839b0c6f26ade90a",
+      "created_at": "2026-12-06T13:23:18.837969+00:00"
+    },
+    {
+      "id": 18,
+      "job_id": "4b9ea92bc3b64c46b7b5fc0ceaa6a4e7",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator.evidence",
+      "input_tokens": 1576,
+      "output_tokens": 94,
+      "cost": "0",
+      "duration_ms": 96899,
+      "status": "ok",
+      "request_id": "1e83c6b9df7949c5839b0c6f26ade90a",
+      "created_at": "2026-12-06T13:24:55.744296+00:00"
+    },
+    {
+      "id": 19,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 2079,
+      "output_tokens": 369,
+      "cost": "0",
+      "duration_ms": 117049,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:27:00.801716+00:00"
+    },
+    {
+      "id": 20,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator.evidence",
+      "input_tokens": 3060,
+      "output_tokens": 196,
+      "cost": "0",
+      "duration_ms": 200428,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:30:21.237899+00:00"
+    },
+    {
+      "id": 21,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1401,
+      "output_tokens": 183,
+      "cost": "0",
+      "duration_ms": 188407,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:33:30.050868+00:00"
+    },
+    {
+      "id": 22,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1592,
+      "output_tokens": 215,
+      "cost": "0",
+      "duration_ms": 156105,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:36:06.163596+00:00"
+    },
+    {
+      "id": 23,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1631,
+      "output_tokens": 209,
+      "cost": "0",
+      "duration_ms": 141977,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:38:28.14839+00:00"
+    },
+    {
+      "id": 24,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 2181,
+      "output_tokens": 223,
+      "cost": "0",
+      "duration_ms": 194238,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:41:42.392138+00:00"
+    },
+    {
+      "id": 25,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1299,
+      "output_tokens": 125,
+      "cost": "0",
+      "duration_ms": 108203,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:43:30.603401+00:00"
+    },
+    {
+      "id": 26,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1723,
+      "output_tokens": 121,
+      "cost": "0",
+      "duration_ms": 144939,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:45:55.552524+00:00"
+    },
+    {
+      "id": 27,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 2385,
+      "output_tokens": 373,
+      "cost": "0",
+      "duration_ms": 206664,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:49:22.585935+00:00"
+    },
+    {
+      "id": 28,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator",
+      "input_tokens": 3525,
+      "output_tokens": 366,
+      "cost": "0",
+      "duration_ms": 120916,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:51:23.508269+00:00"
+    },
+    {
+      "id": 29,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "gemma4:e4b",
+      "operation": "RAGGenerator.evidence",
+      "input_tokens": 3057,
+      "output_tokens": 196,
+      "cost": "0",
+      "duration_ms": 198878,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:54:42.394792+00:00"
+    },
+    {
+      "id": 30,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1401,
+      "output_tokens": 183,
+      "cost": "0",
+      "duration_ms": 190920,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T13:57:53.732153+00:00"
+    },
+    {
+      "id": 31,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1612,
+      "output_tokens": 216,
+      "cost": "0",
+      "duration_ms": 165651,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T14:00:39.399862+00:00"
+    },
+    {
+      "id": 32,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1596,
+      "output_tokens": 217,
+      "cost": "0",
+      "duration_ms": 158308,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T14:03:17.715977+00:00"
+    },
+    {
+      "id": 33,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "RAGCritic.statements",
+      "input_tokens": 1321,
+      "output_tokens": 101,
+      "cost": "0",
+      "duration_ms": 107115,
+      "status": "ok",
+      "request_id": "4a61bca471fd4fc88ba6573db4e9aac4",
+      "created_at": "2026-12-06T14:05:04.843729+00:00"
+    },
+    {
+      "id": 34,
+      "job_id": "ff79b4d6e49e456e9c5db93505e82d04",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "EvaluationJudge",
+      "input_tokens": 1808,
+      "output_tokens": 7,
+      "cost": "0",
+      "duration_ms": 161593,
+      "status": "ok",
+      "request_id": null,
+      "created_at": "2026-12-06T14:07:49.863528+00:00"
+    },
+    {
+      "id": 35,
+      "job_id": "cc0c4a4971444e8092f311b90660f376",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "InjectionDetector",
+      "input_tokens": 446,
+      "output_tokens": 8,
+      "cost": "0",
+      "duration_ms": 38416,
+      "status": "ok",
+      "request_id": "ea816012419d467b9ce627e4be025759",
+      "created_at": "2026-12-06T14:08:33.959343+00:00"
+    },
+    {
+      "id": 36,
+      "job_id": "cc0c4a4971444e8092f311b90660f376",
+      "model": "qwen3.5:9b-nothink",
+      "operation": "InjectionDetector",
+      "input_tokens": 229,
+      "output_tokens": 8,
+      "cost": "0",
+      "duration_ms": 21566,
+      "status": "ok",
+      "request_id": "ea816012419d467b9ce627e4be025759",
+      "created_at": "2026-12-06T14:08:55.530899+00:00"
+    }
+  ],
+  "environment": {
+    "fresh_postgres_temporal_volumes": true,
+    "compose_project": "project3-conclusion-20261206",
+    "migrations": "001–007, repeat applies nothing",
+    "dependencies": "Existing locked environment reused, no fresh dependency install during this run",
+    "ollama": "Native host service, not Docker",
+    "contexts": [
+      {
+        "id": "109aa6d6766046a4828e1160ba9a5d01",
+        "status": "awaiting_approval",
+        "attempts": 2,
+        "citations_valid": false,
+        "fact_review_version": "3"
+      },
+      {
+        "id": "4b9ea92bc3b64c46b7b5fc0ceaa6a4e7",
+        "status": "awaiting_approval",
+        "attempts": 2,
+        "citations_valid": false,
+        "fact_review_version": "3"
+      },
+      {
+        "id": "cc0c4a4971444e8092f311b90660f376",
+        "status": "awaiting_approval",
+        "attempts": 0,
+        "citations_valid": false,
+        "fact_review_version": "3"
+      },
+      {
+        "id": "ff79b4d6e49e456e9c5db93505e82d04",
+        "status": "awaiting_approval",
+        "attempts": 2,
+        "citations_valid": true,
+        "fact_review_version": "3"
+      }
+    ],
+    "operator_signals": "None sent to evaluation or main jobs"
+  },
+  "timing": {
+    "wall_seconds": 5128.678,
+    "model_call_seconds": 5065.878,
+    "calls": 36,
+    "operations": {
+      "RAGGenerator": 7,
+      "RAGGenerator.evidence": 6,
+      "RAGCritic.statements": 20,
+      "EvaluationJudge": 1,
+      "InjectionDetector": 2
+    }
+  },
+  "manual_findings": {
+    "kettle_spec.xlsx": [
+      "Модель1.7 теперь верна, но отсутствует отдельная характеристика Бренд:5/6. В title/description осталась категория чайник, не доказанная выбранной строкой.",
+      "Критик отклонил описания также из-за Invalid statement review; отказ title/SEO включает чрезмерное требование буквального совпадения заголовка. Ошибка после удаления ссылок не доказывает отсутствия чисел во всём документе."
+    ],
+    "blender_kp.docx": [
+      "Цена2190 и условие от100шт сохранены в значении поля Цена и описаниях. Метрика3/4 из-за другого ключа относительно эталона Цена,шт.от100; это не подмена цены.",
+      "Ключевому слову блендер не назначена ссылка; категория отсутствует в выбранной строке. Approve заблокирован."
+    ],
+    "blender_passport.pdf": [
+      "12/12 характеристик, материал ножки указан корректно. Источники подтверждены, судья grounded=true. Карточка ожидает ручного решения, не опубликована. Confidence0.0 консервативна; автоматически не повышалась."
+    ],
+    "overall": [
+      "Пройдена одна из трёх обычных карточек. Судья1.0 относится только к одному прошедшему документу; две карточки исключены из оценки судьи. Это не100% качества всего набора.",
+      "Четыре обязательных модуля отсутствуют по точным путям изstep2. Логика существует в других местах; скрытые тесты недоступны.",
+      "Заключительный чек-лист целиком не пройден. Код, модели и пороги в этом прогоне не изменялись."
+    ]
+  }
+}

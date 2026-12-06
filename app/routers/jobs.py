@@ -1,28 +1,34 @@
 from fastapi import APIRouter, Header, HTTPException
+from starlette.concurrency import run_in_threadpool
+from temporalio.service import RPCError
 
-from app.core.db import connection
 from app.repositories import jobs
-from app.schemas.jobs import JobIn
-from app.workers.celery_app import celery_app
+from app.schemas.jobs import JobIn, JobOut
+from app.temporal.client import ensure_started, workflow_id
 
 router = APIRouter(tags=["jobs"])
 
 
 @router.post("/jobs", status_code=202)
-def create_job(body: JobIn, idempotency_key: str | None = Header(default=None)):
-    with connection() as conn:
-        job_id = jobs.create_job(conn, {"supplier_text": body.supplier_text}, idempotency_key)
-    celery_app.send_task(
-        "app.workers.tasks.generate_card",
-        kwargs={"job_id": job_id, "supplier_text": body.supplier_text}, queue="card.generate",
-    )
-    return {"id": job_id, "status": "pending"}
+async def create_job(body: JobIn, idempotency_key: str | None = Header(default=None)):
+    job = await run_in_threadpool(jobs.create_or_get_job, body.model_dump(), idempotency_key)
+    try:
+        wf_id = await ensure_started(job)
+    except (RPCError, OSError, RuntimeError) as exc:
+        # The committed pending job can be started by retrying the same key.
+        raise HTTPException(
+            503,
+            detail={
+                "message": "Temporal unavailable; retry with the same Idempotency-Key",
+                "id": job["id"],
+            },
+        ) from exc
+    return {"id": job["id"], "status": job["status"], "workflow_id": wf_id}
 
 
-@router.get("/jobs/{job_id}")
+@router.get("/jobs/{job_id}", response_model=JobOut)
 def get_job(job_id: str):
-    with connection() as conn:
-        result = jobs.get_job(conn, job_id)
+    result = jobs.read_job(job_id)
     if result is None:
         raise HTTPException(404, "job not found")
-    return result
+    return {**result, "workflow_id": result.get("workflow_id", workflow_id(job_id))}

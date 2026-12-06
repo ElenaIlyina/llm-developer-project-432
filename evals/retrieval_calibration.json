@@ -1,0 +1,1134 @@
+{
+  "model": "google/embeddinggemma-300m",
+  "revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+  "dimension": 768,
+  "embedding_key": "e6b4e90e289cfbf34c0f7fef1920dd67652320d24b4912893bb94ebbdf3e517d",
+  "document_prefix": "title: none | text: ",
+  "query_prefix": "task: search result | query: ",
+  "chunk_size": 800,
+  "chunk_overlap": 120,
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "sentence-transformers": "5.7.0",
+    "transformers": "4.57.6"
+  },
+  "chunk_count": 15,
+  "query_count": 10,
+  "skipped": [
+    {
+      "filename": "boiler_scan.pdf",
+      "reason": "PDF has no text layer (scanned document); OCR is not enabled"
+    }
+  ],
+  "selection": {
+    "threshold": 0.32768034417847336,
+    "precision": 0.6111111111111112,
+    "recall": 0.7857142857142857,
+    "f1": 0.6875000000000001,
+    "true_positive": 11,
+    "false_positive": 7,
+    "false_negative": 3
+  },
+  "queries": [
+    {
+      "query": "Сколько ватт потребляет электродвигатель измельчителя?",
+      "hits": [
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.3738517861090341,
+          "relevant": true
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.35221162291648545,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.34724203879677806,
+          "relevant": true
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.3360005557024297,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.3354276403263791,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.32671948392554745,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.2926639600518381,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.2826297866147067,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.26921355835221494,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.24122423694457823,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.1367300603099663,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.11852803853695061,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.11106565822145704,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.04829512450203736,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.042351871209653266,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Как долго бесплатно устраняют поломки блендера после покупки?",
+      "hits": [
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.4147251332494019,
+          "relevant": true
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.32864120443139927,
+          "relevant": true
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.3102716047672089,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.28370700642035596,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.28070994570717245,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.2791440035291434,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.24388516832448706,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.21075299152511162,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.19153626722564956,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.18953867495221724,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.18702791474031027,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.17680304429683869,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.11274384755882325,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.09840245222079366,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.04484651378984362,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Сколько жидкости вмещает мерная ёмкость для смешивания?",
+      "hits": [
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.39315026526248414,
+          "relevant": true
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.3288006227914694,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.2841775688825651,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.27414628729003643,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.2545489121023852,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.2347718339344057,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.22958930131940017,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.20425567707020117,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.19858098966169033,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.19108884615466035,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.16136671245743167,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.11120742894951507,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.08757733423144205,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06375638947266872,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06204949594088265,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Из чего сделана наружная оболочка электрического кипятильника?",
+      "hits": [
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.3756126421886228,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.2887462555090892,
+          "relevant": true
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.24184604477842056,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.21572276178974908,
+          "relevant": true
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.19625639540543804,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.14365510781118482,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.13926141579403714,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.13685372411255284,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.1248248229761421,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.08042604762438622,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06416650677507499,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06064465453536763,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.045401510715478204,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.03482888049022321,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.03172905874720796,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "KTL-1700",
+      "hits": [
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.552380359361471,
+          "relevant": true
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.4608160915361524,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.45996437335443435,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.3595824669116469,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.22797249729731137,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.20676286299615174,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.2047896657416396,
+          "relevant": false
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.19184987712465892,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.181273007920061,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.16625799296174898,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.16394694193225479,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.12698059155314087,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.12177865278421192,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.1028500473482851,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.09385007622118458,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "BLD-800",
+      "hits": [
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.5237572833370868,
+          "relevant": true
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.4539609311229731,
+          "relevant": true
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.4393567511826694,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.4244090297009676,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.23967027025162277,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.23259989976164525,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.22239948229553183,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.21424758227183843,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.20193431661172803,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.1827544788677229,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.16925444866232847,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.14974198422397572,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.11227942024820756,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.10776310353613482,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.08212425081042286,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Кто выиграл чемпионат мира по шахматам?",
+      "hits": [
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.036394814434441675,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.03512527866654896,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.021293184664057625,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.015671731934740404,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.013503902692446577,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.0060091249535479474,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.005295947549825584,
+          "relevant": false
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.0019450625911555891,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.0010055191589414592,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.0007637612718759172,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": -0.0020638621983523303,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": -0.008675004356638084,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": -0.014454469043362523,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": -0.02394162324865913,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": -0.05535707495274114,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Сколько спутников у планеты Марс?",
+      "hits": [
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.1053481878759617,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.09276305598545023,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.08956241336950892,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.07453016905688922,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.07413216764051304,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.0697734388213571,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.06368805970115336,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06326383433472724,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.058135606663730834,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.057118420820016384,
+          "relevant": false
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.034865354569226646,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.028218673411941,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.019672798716698095,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.017620737214959933,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.00964011113421637,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Какова доходность облигаций федерального займа?",
+      "hits": [
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.09391008831466152,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.09056996335591891,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.08783782912422088,
+          "relevant": false
+        },
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.08510707331990411,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.07694282738656129,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.07663449329524902,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.07611695030766842,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.07330155027442294,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06894309357985107,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.0624888493984314,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.04903747282658796,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.024327482680359305,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.020158122837228787,
+          "relevant": false
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.010648670185305026,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.008020289468624412,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query": "Как вырастить рассаду помидоров?",
+      "hits": [
+        {
+          "chunk_id": "39eab63ddea12844da66a49797471b7e",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.15788805881888887,
+          "relevant": false
+        },
+        {
+          "chunk_id": "ccc026a96d61259ff96ad3a5d060b935",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.15282116022813935,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1157c595246d6dacb77832f6d9d1b65a",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.11664349842385607,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d56891915f6760dbf0c6030673dc7102",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.1111862692826664,
+          "relevant": false
+        },
+        {
+          "chunk_id": "932ee66c05c75e628ff10722081e24a4",
+          "filename": "kettle_spec.xlsx",
+          "page": 1,
+          "score": 0.1083800829279918,
+          "relevant": false
+        },
+        {
+          "chunk_id": "81f79c63d179c8a761fbdf1762fa3d8a",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.08315287352557978,
+          "relevant": false
+        },
+        {
+          "chunk_id": "19376a7fe98fa81a0deca7fc40961a66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.0824788427494772,
+          "relevant": false
+        },
+        {
+          "chunk_id": "06af91c0eeecd8b84b06df554f9409e9",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.0792847545667567,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a60f1ecf971ab565290366e1b6d77b66",
+          "filename": "blender_passport.pdf",
+          "page": 2,
+          "score": 0.07304270813361212,
+          "relevant": false
+        },
+        {
+          "chunk_id": "83a719ce2bf6bbf63b74050bd73a8fe8",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06776400449774778,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d8e0a75fc7d6948425a05e6cbae2da66",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.06295505782092548,
+          "relevant": false
+        },
+        {
+          "chunk_id": "a3c9548dede6765415d7e756e6ecef04",
+          "filename": "kettle_manual.pdf",
+          "page": 1,
+          "score": 0.06239337421154503,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d93db5b89b50c0cc96320980521dd427",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.05217848577069549,
+          "relevant": false
+        },
+        {
+          "chunk_id": "4f956deaa107caaa0050952f12a6895f",
+          "filename": "blender_passport.pdf",
+          "page": 1,
+          "score": 0.051089074520323956,
+          "relevant": false
+        },
+        {
+          "chunk_id": "898ae595f7d2379f959c1fdc3f9bac57",
+          "filename": "blender_kp.docx",
+          "page": 1,
+          "score": 0.04694104627500445,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

@@ -17,16 +17,24 @@ def test_real_migrations_are_idempotent_and_atomic(tmp_path, monkeypatch):
     schema = "test_" + uuid.uuid4().hex
     with psycopg.connect(url, autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE SCHEMA {} ").format(sql.Identifier(schema)))
-        scoped_url = make_conninfo(url, options=f"-csearch_path={schema}")
+        scoped_url = make_conninfo(url, options=f"-csearch_path={schema},public")
         try:
-            assert migrate.migrate(scoped_url) == ["001_vector.sql", "002_jobs.sql"]
+            assert migrate.migrate(scoped_url) == [
+                "001_vector.sql",
+                "002_jobs.sql",
+                "003_documents_chunks.sql",
+                "004_retrieval.sql",
+                "005_rag_jobs.sql",
+                "006_model_calls.sql",
+                "007_request_id.sql",
+            ]
             assert migrate.migrate(scoped_url) == []
             with psycopg.connect(scoped_url) as conn:
                 assert conn.execute(
                     "SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname='vector')"
                 ).fetchone()[0]
-                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
-            (tmp_path / "003_invalid.sql").write_text(
+                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 7
+            (tmp_path / "006_invalid.sql").write_text(
                 "CREATE TABLE must_rollback (id integer); SELECT 1 / 0;"
             )
             monkeypatch.setattr(migrate, "MIGRATIONS", tmp_path)
@@ -34,6 +42,6 @@ def test_real_migrations_are_idempotent_and_atomic(tmp_path, monkeypatch):
                 migrate.migrate(scoped_url)
             with psycopg.connect(scoped_url) as conn:
                 assert conn.execute("SELECT to_regclass('must_rollback')").fetchone()[0] is None
-                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
+                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 7
         finally:
             admin.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))

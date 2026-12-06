@@ -1,0 +1,12 @@
+[
+  {"query":"Сколько ватт потребляет электродвигатель измельчителя?", "relevant":[{"filename":"blender_passport.pdf","contains":"800 Вт"},{"filename":"blender_kp.docx","contains":"BLD-800"}]},
+  {"query":"Как долго бесплатно устраняют поломки блендера после покупки?", "relevant":[{"filename":"blender_passport.pdf","contains":"24 месяца"}]},
+  {"query":"Сколько жидкости вмещает мерная ёмкость для смешивания?", "relevant":[{"filename":"blender_passport.pdf","contains":"1,5"}]},
+  {"query":"Из чего сделана наружная оболочка электрического кипятильника?", "relevant":[{"filename":"kettle_manual.pdf","contains":"пластик"},{"filename":"kettle_spec.xlsx","contains":"Материал"}]},
+  {"query":"KTL-1700", "relevant":[{"filename":"kettle_spec.xlsx","contains":"KTL-1700"},{"filename":"kettle_manual.pdf","contains":"KTL-1700"}]},
+  {"query":"BLD-800", "relevant":[{"filename":"blender_passport.pdf","contains":"BLD-800"},{"filename":"blender_kp.docx","contains":"BLD-800"}]},
+  {"query":"Кто выиграл чемпионат мира по шахматам?", "relevant":[]},
+  {"query":"Сколько спутников у планеты Марс?", "relevant":[]},
+  {"query":"Какова доходность облигаций федерального займа?", "relevant":[]},
+  {"query":"Как вырастить рассаду помидоров?", "relevant":[]}
+]

@@ -21,6 +21,7 @@ def _draft(title="МиксерПро 800 — блендер 800 Вт") -> CardDr
         description="Погружной блендер с металлической ножкой и турбо-режимом.",
         characteristics={"Мощность": "800 Вт"},
         benefits=["Металлическая ножка", "6 скоростей"],
+        confidence=0.95,
     )
 
 
@@ -134,3 +135,20 @@ def test_run_agent_no_retry_on_4xx(monkeypatch):
 def test_retryable_classification():
     assert llm_client._retryable(Exception("x")) is False
     assert llm_client._retryable(ValueError("x")) is False
+
+
+def test_pipeline_passes_feedback_then_approves(fake_llm):
+    fake_llm["scenario"] += [
+        _facts(), _draft(), CritiqueReport(verdict="regenerate", issues=["shorten title"]),
+        _draft("New title"), CritiqueReport(verdict="approve"),
+    ]
+    draft, attempts, verdict = asyncio.run(steps.run_pipeline("text"))
+    assert (draft.title, attempts, verdict) == ("New title", 2, "approved")
+    assert fake_llm["calls"]["n"] == 5
+
+
+@pytest.mark.parametrize("attempts", [0, -1, 4])
+def test_pipeline_rejects_invalid_budget_before_calling_model(fake_llm, attempts):
+    with pytest.raises(ValueError):
+        asyncio.run(steps.run_pipeline("text", attempts))
+    assert fake_llm["calls"]["n"] == 0

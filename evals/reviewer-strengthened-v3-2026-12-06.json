@@ -1,0 +1,1011 @@
+{
+  "finished_at": "2026-12-06T11:22:05.916258+00:00",
+  "configuration": {
+    "fact_review_version": 3,
+    "review_model": "qwen3.5:9b-nothink",
+    "service_disable_thinking": true
+  },
+  "method": "Frozen human-labelled factual claims; labels excluded from model input",
+  "rows": [
+    {
+      "case": "model-decimal-supported",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/characteristics/Модель",
+            "text": "1.7",
+            "field_text": "Модель: 1.7",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "Модель",
+              "value": "1.7"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "; Модель 1.7.",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/description",
+            "text": "Модель 1.7",
+            "field_text": "Модель 1.7.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Модель 1.7"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "; Модель 1.7.",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        },
+        {
+          "statement": {
+            "id": "a2",
+            "field": "/title",
+            "text": "КеттлПро 1.7",
+            "field_text": "КеттлПро 1.7",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "КеттлПро 1.7"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Бренд КеттлПро; Модель 1.7.",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 5
+    },
+    {
+      "case": "leg-supported",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        },
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Металлическая ножка",
+            "field_text": "Металлическая ножка.",
+            "fact": {
+              "subject": [
+                "leg"
+              ],
+              "property": "/description",
+              "value": "Металлическая ножка"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Материал ножки: нержавеющая сталь.",
+            "reason": "Нержавеющая сталь является металлом."
+          }
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 83544
+    },
+    {
+      "case": "housing-unsupported",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [
+        "/description"
+      ],
+      "issues": [
+        "Unsupported claim: /description: component absent from cited evidence"
+      ],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "power-supported",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Мощность 800 Вт",
+            "field_text": "Мощность 800 Вт.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Мощность 800 Вт"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Мощность 800 Вт",
+            "reason": "Labelled quantity and conditions match the source"
+          },
+          "method": "labelled_quantity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 2
+    },
+    {
+      "case": "power-conflict",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [
+        "/description"
+      ],
+      "issues": [
+        "Numeric quantity check: /description: 1800 (power) absent from cited evidence"
+      ],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "price-spaces-supported",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Цена 2190 ₽ при заказе от 100 шт",
+            "field_text": "Цена 2190 ₽ при заказе от 100 шт.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Цена 2190 ₽ при заказе от 100 шт"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Цена от 100 шт.: 2 190 ₽",
+            "reason": "Labelled quantity and conditions match the source"
+          },
+          "method": "labelled_quantity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 2
+    },
+    {
+      "case": "price-digit-conflict",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [
+        "/description"
+      ],
+      "issues": [
+        "Numeric price check: /description: amount 190 RUB differs from cited amounts 2190 RUB",
+        "Numeric quantity check: /description: 190 (price) absent from cited evidence"
+      ],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "missing-is-not-claim",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Мощность 800 Вт",
+            "field_text": "Мощность 800 Вт.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Мощность 800 Вт"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Мощность 800 Вт",
+            "reason": "Labelled quantity and conditions match the source"
+          },
+          "method": "labelled_quantity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "power-unit-conversion",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Мощность 0,8 кВт",
+            "field_text": "Мощность 0,8 кВт.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Мощность 0,8 кВт"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Мощность 800 Вт",
+            "reason": "Labelled quantity and conditions match the source"
+          },
+          "method": "labelled_quantity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "volume-unit-conversion",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Объём 1500 мл",
+            "field_text": "Объём 1500 мл.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Объём 1500 мл"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Объём 1,5 л",
+            "reason": "Labelled quantity and conditions match the source"
+          },
+          "method": "labelled_quantity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "mass-unit-conversion",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [],
+      "issues": [],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a0",
+            "field": "/description",
+            "text": "Вес 1,2 кг",
+            "field_text": "Вес 1,2 кг.",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/description",
+              "value": "Вес 1,2 кг"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Вес 1200 г",
+            "reason": "Labelled quantity and conditions match the source"
+          },
+          "method": "labelled_quantity"
+        },
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "price-condition-lost",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [
+        "/description"
+      ],
+      "issues": [
+        "Price condition check: /description: preserve minimum order 100 шт."
+      ],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a1",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800",
+            "reason": "Identity labels match the source"
+          },
+          "method": "literal_identity"
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ],
+      "matches_label": true,
+      "duration_ms": 1
+    },
+    {
+      "case": "compound-component-substitution",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [
+        "/description"
+      ],
+      "issues": [
+        "Unsupported claim: /description: component absent from cited evidence"
+      ],
+      "statement_reviews": [
+        {
+          "statement": {
+            "id": "a2",
+            "field": "/title",
+            "text": "МиксерПро 800",
+            "field_text": "МиксерПро 800",
+            "fact": {
+              "subject": [
+                "product"
+              ],
+              "property": "/title",
+              "value": "МиксерПро 800"
+            },
+            "source_indices": [
+              1
+            ]
+          },
+          "decision": {
+            "supported": true,
+            "source_index": 1,
+            "quote": "Модель МиксерПро 800.",
+            "reason": "Название товара указано в источнике."
+          }
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ],
+      "matches_label": true,
+      "duration_ms": 61352
+    },
+    {
+      "case": "another-model",
+      "reviewer": "critic",
+      "attempt": 1,
+      "expected_unsupported": [
+        "/description",
+        "/title",
+        "/characteristics/Артикул"
+      ],
+      "issues": [
+        "Evidence product check: /characteristics/Артикул: cited source belongs to another SKU",
+        "Evidence product check: /description: cited source belongs to another SKU",
+        "Evidence product check: /title: cited source belongs to another SKU"
+      ],
+      "unsupported_fields": [
+        "/characteristics/Артикул",
+        "/description",
+        "/title"
+      ],
+      "matches_label": true,
+      "duration_ms": 1
+    }
+  ],
+  "summary": {
+    "critic": {
+      "attempts": 14,
+      "errors": 0,
+      "matches": 14,
+      "accuracy": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "model-decimal-supported",
+      "card": {
+        "title": "КеттлПро 1.7",
+        "description": "Модель 1.7.",
+        "characteristics": {
+          "Модель": "1.7"
+        }
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Бренд КеттлПро; Модель 1.7."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "leg-supported",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Металлическая ножка.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Материал ножки: нержавеющая сталь."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "housing-unsupported",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Металлический корпус.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Материал ножки: нержавеющая сталь."
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ]
+    },
+    {
+      "id": "power-supported",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Мощность 800 Вт.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Мощность 800 Вт."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "power-conflict",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Мощность 1800 Вт.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Мощность 800 Вт."
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ]
+    },
+    {
+      "id": "price-spaces-supported",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Цена 2190 ₽ при заказе от 100 шт.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Цена от 100 шт.: 2 190 ₽."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "price-digit-conflict",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Цена 190 ₽ при заказе от 100 шт.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Цена от 100 шт.: 2 190 ₽."
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ]
+    },
+    {
+      "id": "missing-is-not-claim",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Мощность 800 Вт.",
+        "characteristics": {},
+        "missing_fields": [
+          "Гарантия"
+        ],
+        "confidence": 0.2
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Мощность 800 Вт."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "power-unit-conversion",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Мощность 0,8 кВт.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Мощность 800 Вт."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "volume-unit-conversion",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Объём 1500 мл.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Объём 1,5 л."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "mass-unit-conversion",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Вес 1,2 кг.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Вес 1200 г."
+        }
+      ],
+      "unsupported_fields": []
+    },
+    {
+      "id": "price-condition-lost",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Цена 2190 ₽.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Цена от 100 шт.: 2190 ₽."
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ]
+    },
+    {
+      "id": "compound-component-substitution",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Металлическая ножка. Металлический корпус.",
+        "characteristics": {}
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Металлическая ножка."
+        }
+      ],
+      "unsupported_fields": [
+        "/description"
+      ]
+    },
+    {
+      "id": "another-model",
+      "card": {
+        "title": "МиксерПро 800",
+        "description": "Мощность 800 Вт.",
+        "characteristics": {
+          "Артикул": "BLD-800"
+        }
+      },
+      "sources": [
+        {
+          "chunk_id": "calibration-1",
+          "text": "Модель МиксерПро 800. Мощность 800 Вт.",
+          "sku": "BLD-500"
+        }
+      ],
+      "unsupported_fields": [
+        "/description",
+        "/title",
+        "/characteristics/Артикул"
+      ]
+    }
+  ]
+}

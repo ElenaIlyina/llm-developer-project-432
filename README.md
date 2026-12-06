@@ -30,7 +30,7 @@ Temporal, локальные SentenceTransformer-эмбеддинги, pytest и
 Команды выполняются из корня репозитория.
 
 ```bash
-make install
+make setup  # uv sync --frozen; make install — совместимый псевдоним
 source .venv/bin/activate
 cp .env.example .env  # только если .env ещё нет
 ```
@@ -86,8 +86,9 @@ make eval ARGS="--all --api http://localhost:8000 --output evals/local-acceptanc
 
 Интеграционные тесты требуют отдельной БД через `TEST_DATABASE_URL` и Temporal
 через `TEMPORAL_TEST_HOST`. Без этих настроек соответствующие тесты пропускаются.
-`make install` синхронизирует окружение с `requirements-dev.lock` и проверяет хеши;
-`make lock` обновляет lock-файл после изменения зависимостей.
+`make setup` синхронизирует окружение с `uv.lock`; зависимости задаются в
+`pyproject.toml`, `make lock` обновляет lock-файл. В CI учитывается
+`UV_PROJECT_ENVIRONMENT`, локально создаётся `.venv`.
 
 ## Качество и ограничения
 

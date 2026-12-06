@@ -1,3 +1,51 @@
+[project]
+name = "product-card-ai"
+version = "0.1.0"
+description = "Document-grounded product card drafts with verified sources"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openai-agents>=0.24,<1",
+    "openai>=1.50",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "psycopg[binary,pool]>=3.2",
+    "temporalio>=1.14,<2",
+    "structlog>=24.1",
+    "pypdf>=6,<7",
+    "python-docx>=1.2,<2",
+    "openpyxl>=3.1,<4",
+    "python-multipart>=0.0.20",
+    "sentence-transformers>=5.1,<6",
+    "transformers>=4.56,<6",
+    "httpx>=0.27,<1",
+    "torch>=2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.11",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100

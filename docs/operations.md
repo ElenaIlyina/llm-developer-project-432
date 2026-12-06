@@ -2,10 +2,16 @@
 
 ## Окружение
 
-Из корня репозитория выполните `make install`, активируйте `.venv` и создайте
-`.env` из `.env.example`, если файла ещё нет. `make install` требует uv и использует
-версии и хеши из `requirements-dev.lock`. Для обновления зависимостей измените
-`requirements.txt` или `requirements-dev.txt`, выполните `make lock`, затем `make install`.
+Из корня репозитория выполните `make setup` (или `make install`), активируйте
+`.venv` и создайте `.env` из `.env.example`, если файла ещё нет. Нужен uv;
+команда выполняет `uv sync --frozen` по `uv.lock`. Зависимости и группа `dev`
+задаются в `pyproject.toml`; после их изменения выполните `make lock`, затем
+`make setup`. Torch получает CPU-сборку из отдельного индекса.
+
+В CI переменная `UV_PROJECT_ENVIRONMENT` выбирает окружение проверяющего
+контейнера; локально uv использует `.venv`. Команды Make запускают Python через
+`uv run --frozen`. Файлы `requirements.txt` и `requirements-dev.txt` оставлены
+как совместимые входы для pip, но воспроизводимый запуск выполняется по `uv.lock`.
 
 Настройки приложения описаны в `app/core/config.py`. `.env.example` — пример для
 локального запуска; он явно выбирает JSON Schema, хотя значение по умолчанию

@@ -7,7 +7,7 @@ class DocumentOut(BaseModel):
     document_id: str
     filename: str
     format: str
-    size_bytes: int
+    size_bytes: int | None
     status: Literal["new", "parsing", "indexed", "failed"]
     chunk_count: int
     error: str | None

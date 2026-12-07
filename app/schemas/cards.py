@@ -3,6 +3,7 @@
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import (
+    AliasChoices,
     BaseModel,
     ConfigDict,
     Field,
@@ -79,7 +80,12 @@ class SourceRef(ContractModel):
         default_factory=list, description="JSON Pointer paths of supported claims"
     )
     quote: NonBlank | None = None
-    document_id: NonBlank | None = None
+    document_id: NonBlank | None = Field(default=None, validation_alias=AliasChoices("document_id", "doc_id"))
+    score: float | None = Field(default=None, ge=0, le=1)
+
+    @property
+    def doc_id(self) -> str:
+        return self.document_id or ""
     page: int | None = Field(default=None, ge=1)
     section: NonBlank | None = None
 
@@ -116,3 +122,6 @@ class CardFieldRepairIn(ContractModel):
     draft: dict[str, Any]
     field: CardField
     instruction: NonBlank = "Исправь поле по контракту, не добавляя новых фактов."
+
+
+Seo = SEOBlock

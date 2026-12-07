@@ -57,6 +57,15 @@ class Settings(BaseSettings):
     rag_top_k: int = Field(default=12, ge=1, le=100)
     rag_max_attempts: int = Field(default=3, ge=1, le=3)
 
+    @property
+    def embed_dim(self) -> int:
+        return self.embedding_dim
+
+    @property
+    def suspicious_chunk_limit(self) -> int:
+        # Maximum excluded chunks before review; threshold itself is inclusive.
+        return self.rag_injection_review_threshold - 1
+
     @model_validator(mode="after")
     def validate_chunk_window(self):
         if self.chunk_overlap >= self.chunk_size:

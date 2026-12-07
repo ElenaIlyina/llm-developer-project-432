@@ -127,7 +127,7 @@ def _keyword_pool(query: str, candidates: int, minimum: float, filters: dict | N
 _COLUMNS = "c.id AS chunk_id, c.document_id, c.text, c.page, c.section, c.sku, c.brand, c.metadata"
 
 
-def search_vector(
+def _search_vector_snapshot(
     vector: list[float],
     key: str,
     *,
@@ -168,7 +168,7 @@ def search_keyword(
         return cursor.fetchall()
 
 
-def search_hybrid(
+def _search_hybrid_snapshot(
     query: str,
     vector: list[float],
     key: str,
@@ -211,7 +211,7 @@ def search_hybrid(
         return cursor.fetchall()
 
 
-def get_chunks_by_ids(ids: list[str]) -> dict[str, dict]:
+def _get_chunks_snapshot(ids: list[str]) -> dict[str, dict]:
     if not ids:
         return {}
     with connection() as conn, conn.cursor(row_factory=dict_row) as cursor:
@@ -219,4 +219,76 @@ def get_chunks_by_ids(ids: list[str]) -> dict[str, dict]:
             "SELECT id, document_id, text, page, section, sku, brand FROM chunks WHERE id=ANY(%s::text[])",
             (ids,),
         )
+        return {row["id"]: row for row in cursor.fetchall()}
+
+
+# Connection-based public API for imported documents and caller-owned transactions.
+_vector_search = _search_vector_snapshot
+_hybrid_search = _search_hybrid_snapshot
+_get_chunks = _get_chunks_snapshot
+
+
+def embed_query(query: str) -> list[float]:
+    from app.rag.embedder import embed_query as encode
+
+    return encode(query)
+
+
+def _search_connection(conn, query, *, vector=None, top_k=10, threshold=0.0, doc_ids=None):
+    if top_k < 1:
+        raise ValueError("top_k must be positive")
+    where, params = _filter_sql({"document_ids": doc_ids} if doc_ids is not None else {})
+    from psycopg import sql
+
+    if vector is not None:
+        score = sql.SQL("1 - (c.embedding <=> %s::vector)")
+        params = [_vector_literal(vector), *params]
+        condition = sql.SQL("c.embedding IS NOT NULL")
+    else:
+        score = sql.SQL("ts_rank_cd(c.search_vector, websearch_to_tsquery('russian', %s))")
+        params = [query, *params, query]
+        condition = sql.SQL("c.search_vector @@ websearch_to_tsquery('russian', %s)")
+    statement = sql.SQL("""SELECT * FROM (SELECT {columns}, {score} AS score
+        FROM chunks c JOIN documents d ON d.id=c.document_id WHERE {where} AND {condition}) hits
+        WHERE score >= %s ORDER BY score DESC, chunk_id LIMIT %s""").format(
+            columns=sql.SQL(_COLUMNS), score=score, where=where, condition=condition)
+    with conn.cursor(row_factory=dict_row) as cursor:
+        cursor.execute(statement, [*params, threshold, top_k])
+        return cursor.fetchall()
+
+
+def search_vector(vector, key=None, *, top_k=10, threshold=None, doc_ids=None, **options):
+    if hasattr(vector, "cursor"):
+        from app.core.config import settings
+
+        return _search_connection(vector, key, vector=embed_query(key), top_k=top_k,
+                                  threshold=settings.retrieval_min_similarity
+                                  if threshold is None else threshold, doc_ids=doc_ids)
+    return _vector_search(vector, key, **options)
+
+
+def search_fts(conn, query: str, *, top_k=10, doc_ids=None):
+    return _search_connection(conn, query, top_k=top_k, doc_ids=doc_ids)
+
+
+def search_hybrid(query, vector, key=None, *, top_k=10, doc_ids=None, **options):
+    if not hasattr(query, "cursor"):
+        return _hybrid_search(query, vector, key, **options)
+    vectors = search_vector(query, vector, top_k=max(50, top_k), doc_ids=doc_ids)
+    lexical = search_fts(query, vector, top_k=max(50, top_k), doc_ids=doc_ids)
+    combined = {}
+    for results in (vectors, lexical):
+        for rank, row in enumerate(results, 1):
+            entry = combined.setdefault(row["chunk_id"], {**row, "score": 0.0})
+            entry["score"] += 1 / (60 + rank)
+    return sorted(combined.values(), key=lambda row: (-row["score"], row["chunk_id"]))[:top_k]
+
+
+def get_chunks_by_ids(ids, chunk_ids=None):
+    if chunk_ids is None:
+        return _get_chunks(ids)
+    with ids.cursor(row_factory=dict_row) as cursor:
+        cursor.execute(
+            "SELECT id, document_id, text, page, section, sku, brand FROM chunks WHERE id=ANY(%s::text[])",
+            (chunk_ids,))
         return {row["id"]: row for row in cursor.fetchall()}

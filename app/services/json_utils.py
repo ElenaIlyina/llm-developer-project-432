@@ -51,3 +51,8 @@ def parse_json_object(text: str) -> dict[str, Any]:
                 continue
             raise JSONResponseError("Ambiguous response: more than one JSON value")
     return value
+
+
+# Public names used by programmatic consumers.
+LLMJsonError = JSONResponseError
+parse_llm_json = parse_json_object

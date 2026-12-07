@@ -41,6 +41,10 @@ def chunk_blocks(
 
     for _, grouped in groupby(blocks, key=key):
         group = list(grouped)
+        if group[0].kind == "table":
+            for block in group:
+                add(block.text, block, {"rows": [list(row) for row in block.rows]})
+            continue
         if group[0].kind == "table_row":
             for block in group:
                 header = "Колонки: " + " | ".join(block.headers)

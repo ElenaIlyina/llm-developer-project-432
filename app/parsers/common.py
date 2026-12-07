@@ -50,4 +50,5 @@ def table_row(
         brand=brand,
         headers=tuple(headers),
         metadata={"row": row},
+        rows=(tuple(headers), tuple(values)),
     )

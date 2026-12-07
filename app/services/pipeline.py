@@ -59,7 +59,9 @@ async def critique(facts: SupplierFacts, draft: CardDraft) -> CritiqueReport:
     )
 
 
-async def run_pipeline(supplier_text: str, max_attempts: int = 3):
+async def run_text_pipeline(
+    supplier_text: str, max_attempts: int = 3, *, review_unknown_confidence: bool = True
+):
     """Полный цикл: extract → (generate → critique → feedback)* → итог.
 
     Возвращает (итоговый черновик, число генераций, вердикт).
@@ -76,7 +78,9 @@ async def run_pipeline(supplier_text: str, max_attempts: int = 3):
         attempts += 1
         draft = await generate(facts, feedback or None)
         report = await critique(facts, draft)
-        if draft.confidence < settings.confidence_threshold:
+        if draft.confidence < settings.confidence_threshold and (
+            review_unknown_confidence or draft.confidence > 0 or draft.missing_fields
+        ):
             verdict = "awaiting_approval"
             break
         if report.verdict == "approve":
@@ -86,3 +90,11 @@ async def run_pipeline(supplier_text: str, max_attempts: int = 3):
         log.info("pipeline_regenerate", attempt=attempts, issues=report.issues)
 
     return draft, attempts, verdict
+
+
+
+async def run_pipeline(supplier_text: str, max_attempts: int = 3):
+    """Public four-part result; approval is the critic verdict, not publication."""
+    draft, attempts, verdict = await run_text_pipeline(supplier_text, max_attempts, review_unknown_confidence=False)
+    status = {"approved": "done", "awaiting_approval": "needs_review", "rejected": "rejected"}[verdict]
+    return draft, attempts, verdict, status

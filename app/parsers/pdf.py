@@ -33,3 +33,25 @@ def parse(path: Path) -> list[Block]:
         raise
     except (PyPdfError, ValueError, TypeError, KeyError) as exc:
         raise DocumentParseError(f"Cannot parse PDF: {type(exc).__name__}") from exc
+
+
+PdfNoTextLayer = DocumentParseError
+
+
+def parse_pdf(data: bytes) -> list[Block]:
+    """Read PDF bytes, retaining physical pages and geometric table rows."""
+    from io import BytesIO
+
+    import pdfplumber
+
+    blocks = parse(BytesIO(data))
+    with pdfplumber.open(BytesIO(data)) as document:
+        for page_no, page in enumerate(document.pages, 1):
+            for rows in page.extract_tables():
+                clean = tuple(tuple(cell or "" for cell in row) for row in rows)
+                text = "\n".join(" | ".join(row) for row in clean)
+                sku, brand = metadata_from_text(text)
+                blocks.append(Block(text, page_no, f"Страница {page_no}", kind="table",
+                                    sku=sku, brand=brand, rows=clean,
+                                    metadata={"format": "pdf"}))
+    return blocks

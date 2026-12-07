@@ -2,6 +2,7 @@
 
 import asyncio
 import itertools
+import json
 from dataclasses import replace
 
 from openai.types.shared import Reasoning
@@ -333,3 +334,69 @@ async def record_output_block(job_id: str, context: dict, stage: str) -> None:
     }}
     await asyncio.to_thread(jobs.save_context, job_id, updated)
     log.warning("rag_output_blocked", job_id=job_id, stage=stage)
+
+
+class SourceValidationError(ValueError):
+    """The supplied references cannot be verified against the retrieved context."""
+
+
+async def retrieve_context_async(query: str, doc_ids=None):
+    """Programmatic retrieval with the same screening boundary as HTTP generation."""
+    import asyncio
+
+    from app.guardrails import guard_context
+
+    hits = await asyncio.to_thread(retrieval.search, query, "hybrid", settings.rag_top_k,
+                                   None, {"document_ids": doc_ids} if doc_ids else {})
+    safe, report = await guard_context(hits)
+    records = [{"chunk_id": hit["chunk_id"], "text": hit["text"],
+                "metadata": {"doc_id": hit["document_id"], "page": hit["page"],
+                             "section": hit["section"]}}
+               for hit in safe]
+    return build_context(records, settings.rag_context_max_chars), report
+
+
+async def run_rag_pipeline(query: str, doc_ids=None, max_attempts: int = 3):
+    """Bounded programmatic pipeline returning draft, attempts, verdict, status, guard.
+
+    Text contexts use document-level references. HTTP generation retains the stricter
+    per-field snapshot protocol and its separate approval gate.
+    """
+    import asyncio
+
+    from app.guardrails import guard_output
+    from app.rag.context import context_chunk_ids
+    from app.services.structured import structured_response
+
+    if not 1 <= max_attempts <= 3:
+        raise ValueError("max_attempts must be between 1 and 3")
+    context, guard = await retrieve_context_async(query, doc_ids)
+    allowed = context_chunk_ids(context)
+    if guard.needs_review or not allowed:
+        raise SourceValidationError("No safe evidence; manual review required")
+    feedback = []
+    for attempt in range(1, max_attempts + 1):
+        prompt = json.dumps({"query": query, "context": context, "feedback": feedback},
+                            ensure_ascii=False)
+        draft = await structured_response(rag_generator_agent, prompt, CardDraft, call=run_agent)
+        _, output_issues = guard_output(draft.model_dump_json())
+        refs = {ref.chunk_id for ref in draft.sources}
+        existing = await asyncio.to_thread(chunks.get_chunks_by_ids, list(refs))
+        valid = bool(refs) and refs <= allowed and refs <= existing.keys()
+        if doc_ids:
+            valid = valid and all(row["document_id"] in doc_ids for row in existing.values())
+        if not valid or output_issues:
+            feedback = ["References must exist in the selected context and document scope", *output_issues]
+            if attempt == max_attempts:
+                raise SourceValidationError("; ".join(feedback))
+            continue
+        report = await structured_response(
+            rag_critic_agent.clone(name="Critic"),
+            json.dumps({"context": context, "draft": draft.model_dump()}, ensure_ascii=False),
+            CritiqueReport, call=run_agent)
+        if draft.confidence < settings.confidence_threshold:
+            return draft, attempt, "awaiting_approval", "needs_review", guard
+        if report.verdict == "approve":
+            return draft, attempt, "approved", "done", guard
+        feedback = report.issues
+    return draft, max_attempts, "rejected", "rejected", guard

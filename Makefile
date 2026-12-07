@@ -4,6 +4,7 @@ RUN = $(UV) run --frozen
 .PHONY: setup install lock
 setup:
 	$(UV) sync --frozen
+	@if [ -n "$$DATABASE_URL" ]; then $(RUN) python -m app.core.migrate; fi
 install: setup
 lock:
 	$(UV) lock

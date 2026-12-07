@@ -51,3 +51,7 @@ def normalize_blocks(blocks: list[Block]) -> list[Block]:
                 replace(block, text=text, section=normalize_text(block.section) or "Основной текст")
             )
     return result
+
+
+clean_text = normalize_text
+normalize = normalize_blocks

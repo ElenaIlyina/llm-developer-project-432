@@ -1,11 +1,13 @@
 """One pool per process; borrow connections only for short operations."""
 from contextlib import contextmanager
+from contextvars import ContextVar
 
 from psycopg_pool import ConnectionPool
 
 from app.core.config import settings
 
 _pool: ConnectionPool | None = None
+_active_connection: ContextVar = ContextVar("active_database_connection", default=None)
 
 
 def open_pool() -> None:
@@ -26,8 +28,19 @@ def pool() -> ConnectionPool:
 
 @contextmanager
 def connection():
+    """Nested repository operations participate in a caller-owned transaction."""
+    active = _active_connection.get()
+    if active is not None:
+        yield active
+        return
+    if _pool is None:
+        open_pool()
     with pool().connection() as conn:
-        yield conn
+        token = _active_connection.set(conn)
+        try:
+            yield conn
+        finally:
+            _active_connection.reset(token)
 
 
 def close_pool() -> None:

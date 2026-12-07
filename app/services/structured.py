@@ -142,3 +142,31 @@ async def repair_card_field(
         raise StructuredOutputError(
             f"Field repair did not produce a valid card: {_error_text(exc)}"
         ) from exc
+
+
+async def run_agent(agent, prompt):
+    return await client.run_agent(agent, prompt)
+
+
+CardValidationError = StructuredOutputError
+
+
+async def validate_or_retry(facts: str, max_attempts: int | None = None) -> CardDraft:
+    class ResponseCard(CardDraft):
+        pass
+
+    response = await structured_response(generator_agent, facts, ResponseCard,
+                                         call=run_agent, max_attempts=max_attempts)
+    return CardDraft.model_validate(response.model_dump())
+
+
+async def regenerate_field(draft: CardDraft, field: str, instruction: str) -> CardDraft:
+    if field not in CardDraft.model_fields:
+        raise ValueError(f"Unknown card field: {field}")
+    prompt = field_patch_prompt("", draft.model_dump(), field, instruction)
+    replacement = await structured_response(generator_agent, prompt, CardDraft, call=run_agent)
+    return CardDraft.model_validate({**draft.model_dump(), field: replacement.model_dump()[field]})
+
+
+def confidence_gate(draft: CardDraft) -> str:
+    return "needs_review" if draft.confidence < settings.confidence_threshold else "done"

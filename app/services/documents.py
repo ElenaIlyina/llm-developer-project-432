@@ -87,3 +87,23 @@ def process_document(document_id: str, chunk_size: int, chunk_overlap: int) -> d
     state = documents.save_indexed(document_id, parsed_chunks)
     log.info("document_indexed", document_id=document_id, chunk_count=len(parsed_chunks))
     return {"document_id": document_id, "status": state}
+
+
+
+def parse_to_chunks(data: bytes, kind: str, document_id: str) -> list[dict]:
+    """Parse an in-memory document without storing it or starting a workflow."""
+    if kind == "pdf":
+        blocks = pdf.parse_pdf(data)
+    elif kind == "docx":
+        blocks = docx.parse_docx(data)
+    elif kind == "xlsx":
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "source.xlsx"
+            path.write_bytes(data)
+            blocks = xlsx.parse(path)
+    else:
+        raise InvalidUpload("Unsupported document format", 415)
+    chunks = chunk_blocks(normalize_blocks(blocks), document_id)
+    return [{"id": c.id, "text": c.text, "metadata": c["metadata"]} for c in chunks]

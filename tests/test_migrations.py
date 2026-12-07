@@ -27,13 +27,14 @@ def test_real_migrations_are_idempotent_and_atomic(tmp_path, monkeypatch):
                 "005_rag_jobs.sql",
                 "006_model_calls.sql",
                 "007_request_id.sql",
+                "008_imported_document_contract.sql",
             ]
             assert migrate.migrate(scoped_url) == []
             with psycopg.connect(scoped_url) as conn:
                 assert conn.execute(
                     "SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname='vector')"
                 ).fetchone()[0]
-                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 7
+                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 8
             (tmp_path / "006_invalid.sql").write_text(
                 "CREATE TABLE must_rollback (id integer); SELECT 1 / 0;"
             )
@@ -42,6 +43,6 @@ def test_real_migrations_are_idempotent_and_atomic(tmp_path, monkeypatch):
                 migrate.migrate(scoped_url)
             with psycopg.connect(scoped_url) as conn:
                 assert conn.execute("SELECT to_regclass('must_rollback')").fetchone()[0] is None
-                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 7
+                assert conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 8
         finally:
             admin.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))

@@ -46,6 +46,21 @@ def valid_card(value: str) -> bool:
     )
 
 
+class PIIEntity(dict):
+    """Serializable finding with attribute access for API consumers."""
+
+    @property
+    def kind(self) -> str:
+        return self["category"].lower()
+
+
+def contains_pii(text: str) -> bool:
+    return bool(mask_pii(text)[1])
+
+
+_inn_checksum = valid_inn
+
+
 def mask_pii(text: str) -> tuple[str, list[dict]]:
     matches = []
     for kind, pattern, valid in (
@@ -64,7 +79,7 @@ def mask_pii(text: str) -> tuple[str, list[dict]]:
         counts[kind] += 1
         label = f"[{kind}_{counts[kind]}]"
         output.extend((text[end:start], label))
-        findings.append({"category": kind, "label": label})
+        findings.append(PIIEntity(category=kind, label=label))
         end = stop
     output.append(text[end:])
     return "".join(output), findings

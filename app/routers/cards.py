@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException
 from app.schemas import CardDraft, JobIn
 from app.schemas.cards import CardFieldRepairIn
 from app.services.json_utils import EmptyModelResponse
-from app.services.pipeline import run_pipeline
+from app.services.pipeline import run_text_pipeline as run_pipeline
 from app.services.structured import StructuredOutputError, repair_card_field
 
 router = APIRouter(tags=["cards"])

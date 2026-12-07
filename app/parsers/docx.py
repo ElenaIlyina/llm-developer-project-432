@@ -30,7 +30,7 @@ def _paragraph_parts(paragraph: Paragraph) -> list[str]:
 
 def parse(path: Path) -> list[Block]:
     try:
-        document = Document(str(path))
+        document = Document(str(path) if isinstance(path, Path) else path)
         blocks, page, section = [], 1, "Основной текст"
         for item in document.iter_inner_content():
             if isinstance(item, Paragraph):
@@ -88,3 +88,24 @@ def parse(path: Path) -> list[Block]:
         raise
     except (PackageNotFoundError, BadZipFile, XMLSyntaxError, KeyError, ValueError) as exc:
         raise DocumentParseError(f"Cannot parse DOCX: {type(exc).__name__}") from exc
+
+
+
+def parse_docx(data: bytes) -> list[Block]:
+    """Read DOCX bytes and expose adjacent table rows as complete tables."""
+    from io import BytesIO
+    from itertools import groupby
+
+    blocks = parse(BytesIO(data))
+    result = []
+    for _, group in groupby(blocks, key=lambda b: (b.kind, b.page, b.section, b.headers)):
+        group = list(group)
+        first = group[0]
+        if first.kind == "table_row":
+            from dataclasses import replace
+
+            result.append(replace(first, kind="table", text="\n".join(b.text for b in group),
+                                  rows=(first.headers, *(b.rows[-1] for b in group))))
+        else:
+            result.extend(group)
+    return result

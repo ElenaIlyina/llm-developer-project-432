@@ -8,7 +8,7 @@ from app.guardrails.pii import mask_source
 from app.parsers.numbers import numeric_normalizations
 
 
-def build_context(hits: list[dict], max_chars: int, *, normalize_numbers: bool = False) -> dict:
+def build_context_snapshot(hits: list[dict], max_chars: int, *, normalize_numbers: bool = False) -> dict:
     if max_chars < 256:
         raise ValueError("Context budget must be at least 256 characters")
     sources, seen, duplicates, oversized = [], set(), 0, 0
@@ -172,3 +172,33 @@ def validate_references(
 def evidence_digest(source: dict) -> str:
     fields = [source.get(key) for key in ("text", "document_id", "page", "section", "sku", "brand")]
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode()).hexdigest()
+
+
+
+def build_context(hits: list[dict], max_chars: int = 8000, *, normalize_numbers=False):
+    """Support both stored source records and metadata-based retrieval records."""
+    if not hits or all("document_id" in hit for hit in hits):
+        return build_context_snapshot(hits, max_chars, normalize_numbers=normalize_numbers)
+    if max_chars < 256:
+        raise ValueError("Context budget must be at least 256 characters")
+    pieces, seen = [], set()
+    for hit in hits:
+        safe, _ = mask_source(hit)
+        if safe["chunk_id"] in seen:
+            continue
+        metadata = safe.get("metadata", {})
+        header = " | ".join(str(x) for x in (safe["chunk_id"], safe.get("filename"),
+                                             metadata.get("page"), metadata.get("section"))
+                            if x is not None)
+        piece = "[" + header + "]\n" + safe["text"]
+        if len("\n\n".join([*pieces, piece])) > max_chars:
+            continue
+        pieces.append(piece)
+        seen.add(safe["chunk_id"])
+    return "\n\n".join(pieces)
+
+
+def context_chunk_ids(context) -> set[str]:
+    if isinstance(context, dict):
+        return {source["chunk_id"] for source in context.get("sources", [])}
+    return set(re.findall(r"^\[([^\s|\]]+)", context, re.M))

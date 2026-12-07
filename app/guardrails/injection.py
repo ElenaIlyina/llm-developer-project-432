@@ -11,7 +11,7 @@ from app.agents.prompts import generator_agent, output_schema
 from app.agents.review_prompts import detector_instructions
 from app.core.config import settings
 from app.guardrails.pii import mask_pii, mask_source
-from app.guardrails.schemas import InjectionVerdict
+from app.guardrails.schemas import InjectionVerdict as InjectionSchema
 from app.llm.client import run_agent
 from app.services.structured import structured_response
 
@@ -64,12 +64,12 @@ async def classify(text: str) -> bool:
             reasoning=Reasoning(effort="none") if settings.llm_service_disable_thinking else None,
         ),
         instructions=detector_instructions(),
-        output_type=output_schema(InjectionVerdict),
+        output_type=output_schema(InjectionSchema),
     )
     verdict = await structured_response(
         agent,
         json.dumps({"fragment": text}, ensure_ascii=False),
-        InjectionVerdict,
+        InjectionSchema,
         call=run_agent,
         max_attempts=1,
     )
@@ -93,3 +93,23 @@ async def screen_source(
         suspicious, reason = True, "detector_unavailable"
     exclusion = {"signals": signals, "reason": reason} if suspicious else None
     return safe, findings, exclusion
+
+
+class DetectionResult:
+    """Rule/model verdict for callers that need a human-readable reason."""
+
+    def __init__(self, suspicious: bool, reason: str = ""):
+        self.suspicious = suspicious
+        self.reason = reason
+
+
+def detect_injection_regex(text: str) -> DetectionResult:
+    signals = injection_signals(text)
+    return DetectionResult(bool(signals), ", ".join(signals))
+
+
+async def detect_injection_llm(text: str) -> DetectionResult:
+    return DetectionResult(await classify(text), "model_review")
+
+
+InjectionVerdict = DetectionResult

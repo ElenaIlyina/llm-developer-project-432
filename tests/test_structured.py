@@ -122,7 +122,7 @@ async def test_scarce_text_returns_card_and_manual_review_verdict(monkeypatch):
         ]
     )
     monkeypatch.setattr(pipeline, "run_agent", call)
-    draft, attempts, verdict = await pipeline.run_pipeline("Товар. Хороший.")
+    draft, attempts, verdict = await pipeline.run_text_pipeline("Товар. Хороший.")
     assert draft.missing_fields
     assert draft.confidence < pipeline.settings.confidence_threshold
     assert (attempts, verdict) == (1, "awaiting_approval")
@@ -146,7 +146,7 @@ async def test_pipeline_repairs_only_title_without_repeating_extraction(monkeypa
         return json.dumps(next(responses), ensure_ascii=False)
 
     monkeypatch.setattr(pipeline, "run_agent", call)
-    result, attempts, verdict = await pipeline.run_pipeline("Блендер 800 Вт")
+    result, attempts, verdict = await pipeline.run_text_pipeline("Блендер 800 Вт")
     assert names == ["Extractor", "Generator", "Generator.repair.title", "Critic"]
     assert result.description == raw_card()["description"]
     assert result.seo.model_dump() == raw_card()["seo"]
